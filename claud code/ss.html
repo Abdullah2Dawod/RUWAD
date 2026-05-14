@@ -1,0 +1,2138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>منتجنا — لوحة التحكم</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.45.2/dist/apexcharts.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: { cairo: ['Cairo', 'sans-serif'], tajawal: ['Tajawal', 'sans-serif'] },
+            colors: {
+              brand: {
+                DEFAULT: '#00d4aa',
+                50: '#e6fdf8',
+                100: '#b3f5e8',
+                500: '#00d4aa',
+                600: '#00b892',
+                700: '#009278'
+              },
+              surface: { DEFAULT: '#0f1117', card: '#161b26', border: '#1e2535', hover: '#1a2032' },
+              accent: {
+                blue: '#3b82f6',
+                purple: '#8b5cf6',
+                orange: '#f97316',
+                pink: '#ec4899',
+                yellow: '#eab308'
+              }
+            },
+            boxShadow: {
+              glow: '0 0 30px rgba(0,212,170,0.15)',
+              'glow-blue': '0 0 30px rgba(59,130,246,0.15)',
+              card: '0 4px 24px rgba(0,0,0,0.4)'
+            },
+            animation: {
+              'pulse-slow': 'pulse 3s ease-in-out infinite',
+              float: 'float 4s ease-in-out infinite',
+              'slide-in-r': 'slideInR 0.5s ease forwards',
+              'fade-up': 'fadeUp 0.6s ease forwards',
+              'spin-slow': 'spin 8s linear infinite',
+              counter: 'counter 2s ease forwards',
+              shimmer: 'shimmer 2s infinite',
+              'ping-slow': 'ping 2.5s cubic-bezier(0,0,0.2,1) infinite'
+            },
+            keyframes: {
+              float: {
+                '0%,100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-8px)' }
+              },
+              slideInR: {
+                '0%': { opacity: '0', transform: 'translateX(20px)' },
+                '100%': { opacity: '1', transform: 'translateX(0)' }
+              },
+              fadeUp: {
+                '0%': { opacity: '0', transform: 'translateY(16px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' }
+              },
+              shimmer: {
+                '0%': { backgroundPosition: '200% 0' },
+                '100%': { backgroundPosition: '-200% 0' }
+              }
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      :root {
+        --brand: #00d4aa;
+        --brand-dim: rgba(0, 212, 170, 0.12);
+        --surface: #0f1117;
+        --card: #161b26;
+        --card2: #1a2032;
+        --border: #1e2535;
+        --text: #e2e8f0;
+        --muted: #64748b;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: 'Cairo', sans-serif;
+        background: var(--surface);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--surface);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--brand);
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 260px;
+        min-height: 100vh;
+        background: var(--card);
+        border-left: 1px solid var(--border);
+        position: fixed;
+        right: 0;
+        top: 0;
+        z-index: 100;
+        transition: transform 0.3s ease;
+      }
+      .sidebar-collapsed {
+        transform: translateX(260px);
+      }
+      .main-content {
+        margin-right: 260px;
+        transition: margin 0.3s ease;
+        min-height: 100vh;
+      }
+      .main-content-expanded {
+        margin-right: 0;
+      }
+
+      /* Nav item */
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 20px;
+        margin: 2px 10px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .nav-item:hover {
+        background: var(--card2);
+        color: var(--text);
+      }
+      .nav-item.active {
+        background: var(--brand-dim);
+        color: var(--brand);
+      }
+      .nav-item.active svg {
+        color: var(--brand);
+      }
+      .nav-item .badge {
+        margin-right: auto;
+        background: var(--brand);
+        color: #000;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 1px 7px;
+        border-radius: 999px;
+      }
+
+      /* Stat card */
+      .stat-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px 22px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+      .stat-card:hover {
+        border-color: rgba(0, 212, 170, 0.3);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+      }
+      .stat-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, transparent 60%, rgba(0, 212, 170, 0.03));
+        pointer-events: none;
+      }
+
+      /* Gradient text */
+      .grad-text {
+        background: linear-gradient(135deg, #00d4aa, #3b82f6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .grad-text-warm {
+        background: linear-gradient(135deg, #f97316, #ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .grad-text-purple {
+        background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Glow dot */
+      .glow-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--brand);
+        box-shadow: 0 0 8px var(--brand);
+        animation: pulse 2s infinite;
+      }
+
+      /* Progress bar */
+      .progress-bar {
+        height: 6px;
+        background: var(--border);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Table */
+      .data-table th {
+        background: var(--card2);
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .data-table td {
+        padding: 13px 16px;
+        border-bottom: 1px solid rgba(30, 37, 53, 0.5);
+        font-size: 0.85rem;
+      }
+      .data-table tr:hover td {
+        background: var(--card2);
+      }
+      .data-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* Badge */
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+      .tag-green {
+        background: rgba(0, 212, 170, 0.12);
+        color: #00d4aa;
+      }
+      .tag-red {
+        background: rgba(239, 68, 68, 0.12);
+        color: #f87171;
+      }
+      .tag-blue {
+        background: rgba(59, 130, 246, 0.12);
+        color: #60a5fa;
+      }
+      .tag-orange {
+        background: rgba(249, 115, 22, 0.12);
+        color: #fb923c;
+      }
+      .tag-purple {
+        background: rgba(139, 92, 246, 0.12);
+        color: #a78bfa;
+      }
+
+      /* Topbar */
+      .topbar {
+        background: rgba(22, 27, 38, 0.85);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 28px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+
+      /* Input */
+      .search-input {
+        background: var(--card2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 16px;
+        color: var(--text);
+        font-size: 0.85rem;
+        font-family: 'Cairo', sans-serif;
+        outline: none;
+        transition: all 0.2s;
+      }
+      .search-input:focus {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.08);
+      }
+      .search-input::placeholder {
+        color: var(--muted);
+      }
+
+      /* Card hover glow */
+      .card-glow {
+        transition: all 0.3s ease;
+      }
+      .card-glow:hover {
+        box-shadow:
+          0 0 0 1px rgba(0, 212, 170, 0.2),
+          0 8px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Sparkline placeholder */
+      .sparkline {
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 40px;
+      }
+      .spark-bar {
+        flex: 1;
+        border-radius: 3px 3px 0 0;
+        min-width: 4px;
+        transition: all 0.3s;
+      }
+      .spark-bar:hover {
+        opacity: 0.8;
+      }
+
+      /* Notification dot */
+      .notif-dot {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 8px;
+        height: 8px;
+        background: #ef4444;
+        border-radius: 50%;
+        border: 2px solid var(--card);
+      }
+
+      /* Animated number */
+      .animated-num {
+        display: inline-block;
+      }
+
+      /* Background grid */
+      .bg-grid {
+        background-image:
+          linear-gradient(rgba(30, 37, 53, 0.4) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(30, 37, 53, 0.4) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+
+      /* Metric ring */
+      .metric-ring {
+        position: relative;
+      }
+      .ring-bg {
+        fill: none;
+        stroke: var(--border);
+        stroke-width: 8;
+      }
+      .ring-fill {
+        fill: none;
+        stroke-width: 8;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+      }
+
+      /* Section reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Avatar group */
+      .avatar-stack {
+        display: flex;
+        flex-direction: row-reverse;
+      }
+      .avatar-stack .av {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 2px solid var(--card);
+        margin-right: -8px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Toggle switch */
+      .toggle {
+        width: 40px;
+        height: 22px;
+        background: var(--border);
+        border-radius: 999px;
+        position: relative;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      .toggle.on {
+        background: var(--brand);
+      }
+      .toggle::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        width: 16px;
+        height: 16px;
+        background: white;
+        border-radius: 50%;
+        transition: transform 0.3s;
+      }
+      .toggle.on::after {
+        transform: translateX(-18px);
+      }
+
+      /* Live indicator */
+      @keyframes liveRing {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.8;
+        }
+        50% {
+          transform: scale(1.6);
+          opacity: 0;
+        }
+      }
+      .live-ring {
+        animation: liveRing 1.5s ease infinite;
+      }
+
+      /* Mobile sidebar overlay */
+      .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 99;
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(260px);
+        }
+        .sidebar.mobile-open {
+          transform: translateX(0);
+        }
+        .main-content {
+          margin-right: 0 !important;
+        }
+        .sidebar-overlay.show {
+          display: block;
+        }
+      }
+
+      /* Shimmer loading */
+      .shimmer-box {
+        background: linear-gradient(90deg, var(--card) 25%, var(--card2) 50%, var(--card) 75%);
+        background-size: 400% 100%;
+        animation: shimmer 1.5s infinite;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body class="bg-grid">
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- ══════ SIDEBAR ══════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="p-5 pb-4 border-b border-surface-border">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-xl flex items-center justify-center shadow-glow"
+            style="background: linear-gradient(135deg, #00d4aa, #3b82f6)"
+          >
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M13 2L4.09 12.26a1 1 0 00-.09 1.06A1 1 0 005 14h7l-1 8 8.91-10.26a1 1 0 00.09-1.06A1 1 0 0019 10h-7l1-8z"
+              />
+            </svg>
+          </div>
+          <div>
+            <div class="font-black text-base text-white tracking-tight">منتجنا</div>
+            <div class="text-xs text-muted" style="color: var(--muted)">لوحة التحكم v2.6</div>
+          </div>
+          <button
+            onclick="toggleSidebar()"
+            class="mr-auto text-muted hover:text-white transition-colors md:hidden"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Workspace selector -->
+      <div class="px-4 py-3 border-b border-surface-border">
+        <div
+          class="flex items-center gap-2 p-2 rounded-lg cursor-pointer"
+          style="background: var(--card2)"
+          onclick="this.classList.toggle('ring-1')"
+        >
+          <div
+            class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold text-black"
+            style="background: var(--brand)"
+          >
+            ن
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm font-semibold text-white truncate">شركة نجمة</div>
+            <div class="text-xs" style="color: var(--muted)">الخطة الاحترافية</div>
+          </div>
+          <svg
+            class="w-4 h-4 flex-shrink-0"
+            style="color: var(--muted)"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M8 9l4-4 4 4m0 6l-4 4-4-4"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Nav -->
+      <nav class="py-3 flex-1 overflow-y-auto">
+        <div
+          class="px-4 py-1.5 text-xs font-bold uppercase tracking-widest"
+          style="color: var(--muted)"
+        >
+          الرئيسية
+        </div>
+        <a href="#" class="nav-item active" onclick="setPage('dashboard', this)">
+          <svg
+            class="w-4.5 h-4.5 w-[18px] h-[18px]"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+            />
+          </svg>
+          الرئيسية
+        </a>
+        <a href="#" class="nav-item" onclick="setPage('analytics', this)">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+            />
+          </svg>
+          التحليلات
+          <span class="badge">جديد</span>
+        </a>
+        <a href="#" class="nav-item" onclick="setPage('campaigns', this)">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"
+            />
+          </svg>
+          الحملات
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+            />
+          </svg>
+          الجمهور
+        </a>
+
+        <div
+          class="px-4 py-1.5 mt-3 text-xs font-bold uppercase tracking-widest"
+          style="color: var(--muted)"
+        >
+          المحتوى
+        </div>
+        <a href="#" class="nav-item">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+            />
+          </svg>
+          الوسائط
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+            />
+          </svg>
+          الجدولة
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 10V3L4 14h7v7l9-11h-7z"
+            />
+          </svg>
+          نشر سريع
+        </a>
+
+        <div
+          class="px-4 py-1.5 mt-3 text-xs font-bold uppercase tracking-widest"
+          style="color: var(--muted)"
+        >
+          النظام
+        </div>
+        <a href="#" class="nav-item">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+            />
+          </svg>
+          الإعدادات
+        </a>
+      </nav>
+
+      <!-- User Profile -->
+      <div class="p-4 border-t border-surface-border">
+        <div
+          class="flex items-center gap-3 p-2 rounded-xl cursor-pointer transition hover:bg-surface-hover"
+        >
+          <div
+            class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm text-white"
+            style="background: linear-gradient(135deg, #8b5cf6, #3b82f6)"
+          >
+            أح
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm font-semibold text-white truncate">أحمد الزهراني</div>
+            <div class="text-xs truncate" style="color: var(--muted)">مدير الحساب</div>
+          </div>
+          <svg
+            class="w-4 h-4 flex-shrink-0"
+            style="color: var(--muted)"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5 12h.01M12 12h.01M19 12h.01"
+            />
+          </svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ══════ MAIN ══════ -->
+    <div class="main-content" id="mainContent">
+      <!-- ── TOPBAR ── -->
+      <div class="topbar">
+        <button
+          onclick="toggleSidebar()"
+          class="p-2 rounded-lg transition hover:bg-surface-hover"
+          style="color: var(--muted)"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+
+        <!-- Breadcrumb -->
+        <div class="flex items-center gap-2 text-sm" style="color: var(--muted)">
+          <span>منتجنا</span>
+          <svg class="w-3.5 h-3.5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+          <span class="text-white font-semibold" id="breadcrumb">الرئيسية</span>
+        </div>
+
+        <!-- Live badge -->
+        <div
+          class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-bold"
+          style="background: rgba(0, 212, 170, 0.1); color: var(--brand)"
+        >
+          <span class="relative flex h-2 w-2">
+            <span
+              class="live-ring absolute inline-flex h-full w-full rounded-full opacity-75"
+              style="background: var(--brand)"
+            ></span>
+            <span
+              class="relative inline-flex rounded-full h-2 w-2"
+              style="background: var(--brand)"
+            ></span>
+          </span>
+          مباشر
+        </div>
+
+        <div class="flex-1"></div>
+
+        <!-- Search -->
+        <div class="hidden md:flex items-center gap-2" style="position: relative">
+          <svg
+            class="w-4 h-4 absolute"
+            style="right: 12px; color: var(--muted); pointer-events: none"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+          <input class="search-input pr-10" style="width: 220px" placeholder="بحث سريع... ⌘K" />
+        </div>
+
+        <!-- Date range -->
+        <button
+          class="hidden lg:flex items-center gap-2 text-sm font-medium px-3 py-2 rounded-lg transition"
+          style="background: var(--card2); color: var(--text); border: 1px solid var(--border)"
+        >
+          <svg
+            class="w-4 h-4"
+            style="color: var(--brand)"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+            />
+          </svg>
+          يناير – مارس 2026
+        </button>
+
+        <!-- Notif -->
+        <button
+          class="relative p-2 rounded-lg transition hover:bg-surface-hover"
+          style="color: var(--muted)"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+            />
+          </svg>
+          <span class="notif-dot"></span>
+        </button>
+
+        <!-- Avatar -->
+        <div
+          class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs text-white cursor-pointer"
+          style="background: linear-gradient(135deg, #8b5cf6, #3b82f6)"
+        >
+          أح
+        </div>
+      </div>
+
+      <!-- ══════ PAGE: DASHBOARD ══════ -->
+      <div id="page-dashboard" class="p-6 space-y-6">
+        <!-- Hero greeting -->
+        <div class="reveal flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-black text-white">مرحباً، أحمد 👋</h1>
+            <p class="text-sm mt-1" style="color: var(--muted)">
+              هنا ملخص أداء حساباتك — الثلاثاء، 17 مارس 2026
+            </p>
+          </div>
+          <div class="flex gap-3">
+            <button
+              class="flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-xl transition"
+              style="background: var(--card2); border: 1px solid var(--border); color: var(--text)"
+              onmouseover="this.style.borderColor = 'var(--brand)'"
+              onmouseout="this.style.borderColor = 'var(--border)'"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                />
+              </svg>
+              تصدير التقرير
+            </button>
+            <button
+              class="flex items-center gap-2 text-sm font-bold px-4 py-2.5 rounded-xl text-black transition hover:opacity-90 shadow-glow"
+              style="background: var(--brand)"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
+              نشر جديد
+            </button>
+          </div>
+        </div>
+
+        <!-- ── KPI CARDS ── -->
+        <div
+          class="reveal grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5"
+          style="transition-delay: 0.1s"
+        >
+          <!-- Card 1 -->
+          <div class="stat-card card-glow">
+            <div class="flex items-start justify-between mb-4">
+              <div
+                class="w-11 h-11 rounded-2xl flex items-center justify-center"
+                style="background: rgba(0, 212, 170, 0.12)"
+              >
+                <svg
+                  class="w-5 h-5"
+                  style="color: var(--brand)"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+              </div>
+              <span class="tag tag-green">↑ 18.4%</span>
+            </div>
+            <div class="text-3xl font-black text-white mb-1 counter-num" data-target="284720">
+              0
+            </div>
+            <div class="text-sm font-medium" style="color: var(--muted)">إجمالي المتابعين</div>
+            <div class="mt-4 sparkline" id="spark1"></div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="stat-card card-glow">
+            <div class="flex items-start justify-between mb-4">
+              <div
+                class="w-11 h-11 rounded-2xl flex items-center justify-center"
+                style="background: rgba(59, 130, 246, 0.12)"
+              >
+                <svg
+                  class="w-5 h-5 text-blue-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  />
+                </svg>
+              </div>
+              <span class="tag tag-blue">↑ 32.1%</span>
+            </div>
+            <div class="text-3xl font-black text-white mb-1 counter-num" data-target="1847000">
+              0
+            </div>
+            <div class="text-sm font-medium" style="color: var(--muted)">مرات الظهور</div>
+            <div class="mt-4 sparkline" id="spark2"></div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="stat-card card-glow">
+            <div class="flex items-start justify-between mb-4">
+              <div
+                class="w-11 h-11 rounded-2xl flex items-center justify-center"
+                style="background: rgba(249, 115, 22, 0.12)"
+              >
+                <svg
+                  class="w-5 h-5 text-orange-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                  />
+                </svg>
+              </div>
+              <span class="tag tag-orange">↑ 9.7%</span>
+            </div>
+            <div class="text-3xl font-black text-white mb-1 counter-num" data-target="93400">0</div>
+            <div class="text-sm font-medium" style="color: var(--muted)">إجمالي التفاعلات</div>
+            <div class="mt-4 sparkline" id="spark3"></div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="stat-card card-glow">
+            <div class="flex items-start justify-between mb-4">
+              <div
+                class="w-11 h-11 rounded-2xl flex items-center justify-center"
+                style="background: rgba(139, 92, 246, 0.12)"
+              >
+                <svg
+                  class="w-5 h-5 text-purple-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
+                  />
+                </svg>
+              </div>
+              <span class="tag tag-purple">↑ 44.3%</span>
+            </div>
+            <div class="text-3xl font-black text-white mb-1">
+              <span class="counter-num" data-target="5">0</span>
+              .
+              <span class="counter-num" data-target="28">0</span>
+              %
+            </div>
+            <div class="text-sm font-medium" style="color: var(--muted)">معدل التحويل</div>
+            <div class="mt-4 sparkline" id="spark4"></div>
+          </div>
+        </div>
+
+        <!-- ── CHARTS ROW ── -->
+        <div class="reveal grid grid-cols-1 xl:grid-cols-3 gap-5" style="transition-delay: 0.2s">
+          <!-- Main chart -->
+          <div
+            class="xl:col-span-2 rounded-2xl p-5"
+            style="background: var(--card); border: 1px solid var(--border)"
+          >
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h3 class="font-bold text-white">أداء المحتوى</h3>
+                <p class="text-xs mt-0.5" style="color: var(--muted)">آخر 12 أسبوع</p>
+              </div>
+              <div class="flex gap-2">
+                <button
+                  class="chart-tab px-3 py-1.5 text-xs font-bold rounded-lg active-tab"
+                  data-chart="area"
+                  onclick="switchChartType('area', this)"
+                >
+                  منطقة
+                </button>
+                <button
+                  class="chart-tab px-3 py-1.5 text-xs font-bold rounded-lg"
+                  data-chart="bar"
+                  onclick="switchChartType('bar', this)"
+                  style="color: var(--muted)"
+                >
+                  أعمدة
+                </button>
+                <button
+                  class="chart-tab px-3 py-1.5 text-xs font-bold rounded-lg"
+                  data-chart="line"
+                  onclick="switchChartType('line', this)"
+                  style="color: var(--muted)"
+                >
+                  خط
+                </button>
+              </div>
+            </div>
+            <div id="mainChart" style="min-height: 260px"></div>
+          </div>
+
+          <!-- Donut chart -->
+          <div
+            class="rounded-2xl p-5 flex flex-col"
+            style="background: var(--card); border: 1px solid var(--border)"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-bold text-white">توزيع المنصات</h3>
+                <p class="text-xs mt-0.5" style="color: var(--muted)">هذا الشهر</p>
+              </div>
+              <span class="tag tag-green">مارس 2026</span>
+            </div>
+            <div id="donutChart" style="min-height: 200px"></div>
+            <div class="space-y-2.5 mt-4">
+              <div class="flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background: #3b82f6"></span>
+                  <span style="color: var(--muted)">إنستقرام</span>
+                </div>
+                <span class="font-bold text-white">38%</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background: #00d4aa"></span>
+                  <span style="color: var(--muted)">تويتر X</span>
+                </div>
+                <span class="font-bold text-white">27%</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background: #8b5cf6"></span>
+                  <span style="color: var(--muted)">لينكد إن</span>
+                </div>
+                <span class="font-bold text-white">20%</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background: #f97316"></span>
+                  <span style="color: var(--muted)">فيسبوك</span>
+                </div>
+                <span class="font-bold text-white">15%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── ROW 3: Heatmap + Top Posts ── -->
+        <div class="reveal grid grid-cols-1 xl:grid-cols-5 gap-5" style="transition-delay: 0.3s">
+          <!-- Engagement heatmap / activity -->
+          <div
+            class="xl:col-span-2 rounded-2xl p-5"
+            style="background: var(--card); border: 1px solid var(--border)"
+          >
+            <h3 class="font-bold text-white mb-1">خريطة النشاط</h3>
+            <p class="text-xs mb-4" style="color: var(--muted)">ساعات الذروة خلال الأسبوع</p>
+            <div id="heatmapChart" style="min-height: 200px"></div>
+          </div>
+
+          <!-- Top posts table -->
+          <div
+            class="xl:col-span-3 rounded-2xl overflow-hidden"
+            style="background: var(--card); border: 1px solid var(--border)"
+          >
+            <div
+              class="p-5 flex items-center justify-between border-b"
+              style="border-color: var(--border)"
+            >
+              <div>
+                <h3 class="font-bold text-white">أفضل المنشورات</h3>
+                <p class="text-xs mt-0.5" style="color: var(--muted)">مرتبة حسب التفاعل</p>
+              </div>
+              <a href="#" class="text-xs font-bold" style="color: var(--brand)">عرض الكل ←</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="data-table w-full text-right">
+                <thead>
+                  <tr>
+                    <th>المنشور</th>
+                    <th>المنصة</th>
+                    <th>الوصول</th>
+                    <th>التفاعل</th>
+                    <th>الحالة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="text-white font-semibold text-sm truncate max-w-[160px]">
+                        🚀 إطلاق منتجنا 2.0 رسمياً
+                      </div>
+                      <div class="text-xs mt-0.5" style="color: var(--muted)">منذ 3 أيام</div>
+                    </td>
+                    <td><span class="tag tag-blue">إنستقرام</span></td>
+                    <td class="font-bold text-white">84.2K</td>
+                    <td>
+                      <div class="flex items-center gap-2">
+                        <div class="progress-bar w-20">
+                          <div
+                            class="progress-fill"
+                            style="width: 92%; background: var(--brand)"
+                          ></div>
+                        </div>
+                        <span class="text-xs text-white">9.2%</span>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-green">● نشط</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="text-white font-semibold text-sm truncate max-w-[160px]">
+                        💡 5 نصائح للتسويق الرقمي
+                      </div>
+                      <div class="text-xs mt-0.5" style="color: var(--muted)">منذ 5 أيام</div>
+                    </td>
+                    <td><span class="tag tag-purple">لينكد إن</span></td>
+                    <td class="font-bold text-white">61.8K</td>
+                    <td>
+                      <div class="flex items-center gap-2">
+                        <div class="progress-bar w-20">
+                          <div class="progress-fill" style="width: 75%; background: #8b5cf6"></div>
+                        </div>
+                        <span class="text-xs text-white">7.5%</span>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-green">● نشط</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="text-white font-semibold text-sm truncate max-w-[160px]">
+                        🎯 كيف ضاعفنا مبيعاتنا
+                      </div>
+                      <div class="text-xs mt-0.5" style="color: var(--muted)">منذ أسبوع</div>
+                    </td>
+                    <td>
+                      <span style="background: rgba(0, 212, 170, 0.12); color: #00d4aa" class="tag">
+                        تويتر X
+                      </span>
+                    </td>
+                    <td class="font-bold text-white">49.3K</td>
+                    <td>
+                      <div class="flex items-center gap-2">
+                        <div class="progress-bar w-20">
+                          <div class="progress-fill" style="width: 60%; background: #3b82f6"></div>
+                        </div>
+                        <span class="text-xs text-white">6.0%</span>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-orange">⏸ مجدول</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="text-white font-semibold text-sm truncate max-w-[160px]">
+                        📊 تقرير Q1 2026 النتائج
+                      </div>
+                      <div class="text-xs mt-0.5" style="color: var(--muted)">منذ أسبوعين</div>
+                    </td>
+                    <td><span class="tag tag-orange">فيسبوك</span></td>
+                    <td class="font-bold text-white">38.7K</td>
+                    <td>
+                      <div class="flex items-center gap-2">
+                        <div class="progress-bar w-20">
+                          <div class="progress-fill" style="width: 48%; background: #f97316"></div>
+                        </div>
+                        <span class="text-xs text-white">4.8%</span>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-red">● منتهي</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="text-white font-semibold text-sm truncate max-w-[160px]">
+                        🌟 قصة نجاح عميل
+                      </div>
+                      <div class="text-xs mt-0.5" style="color: var(--muted)">منذ 3 أسابيع</div>
+                    </td>
+                    <td><span class="tag tag-blue">إنستقرام</span></td>
+                    <td class="font-bold text-white">27.1K</td>
+                    <td>
+                      <div class="flex items-center gap-2">
+                        <div class="progress-bar w-20">
+                          <div class="progress-fill" style="width: 35%; background: #ec4899"></div>
+                        </div>
+                        <span class="text-xs text-white">3.5%</span>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-green">● نشط</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── ROW 4: Metrics + Upcoming + AI ── -->
+        <div
+          class="reveal grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"
+          style="transition-delay: 0.4s"
+        >
+          <!-- Goals progress -->
+          <div
+            class="rounded-2xl p-5"
+            style="background: var(--card); border: 1px solid var(--border)"
+          >
+            <h3 class="font-bold text-white mb-1">أهداف الربع الأول</h3>
+            <p class="text-xs mb-5" style="color: var(--muted)">التقدم نحو مستهدفات Q1 2026</p>
+            <div class="space-y-5">
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span style="color: var(--text)">نمو المتابعين</span>
+                  <span class="font-bold" style="color: var(--brand)">73%</span>
+                </div>
+                <div class="progress-bar">
+                  <div
+                    class="progress-fill"
+                    style="width: 73%; background: linear-gradient(90deg, #00d4aa, #3b82f6)"
+                  ></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span style="color: var(--text)">معدل التفاعل</span>
+                  <span class="font-bold text-blue-400">88%</span>
+                </div>
+                <div class="progress-bar">
+                  <div
+                    class="progress-fill"
+                    style="width: 88%; background: linear-gradient(90deg, #3b82f6, #8b5cf6)"
+                  ></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span style="color: var(--text)">مرات الظهور</span>
+                  <span class="font-bold text-purple-400">61%</span>
+                </div>
+                <div class="progress-bar">
+                  <div
+                    class="progress-fill"
+                    style="width: 61%; background: linear-gradient(90deg, #8b5cf6, #ec4899)"
+                  ></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span style="color: var(--text)">معدل التحويل</span>
+                  <span class="font-bold text-orange-400">45%</span>
+                </div>
+                <div class="progress-bar">
+                  <div
+                    class="progress-fill"
+                    style="width: 45%; background: linear-gradient(90deg, #f97316, #eab308)"
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 p-3 rounded-xl text-sm" style="background: var(--card2)">
+              <span style="color: var(--muted)">متوسط الإنجاز:</span>
+              <span class="font-black grad-text text-base mr-2">66.75%</span>
+            </div>
+          </div>
+
+          <!-- Upcoming scheduled -->
+          <div
+            class="rounded-2xl p-5"
+            style="background: var(--card); border: 1px solid var(--border)"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-white">المنشورات المجدولة</h3>
+              <button
+                class="text-xs font-bold px-3 py-1.5 rounded-lg"
+                style="background: var(--brand-dim); color: var(--brand)"
+              >
+                + إضافة
+              </button>
+            </div>
+            <div class="space-y-3">
+              <div class="flex gap-3 p-3 rounded-xl transition" style="background: var(--card2)">
+                <div
+                  class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 text-lg"
+                >
+                  🚀
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm font-semibold text-white truncate">إطلاق حملة رمضان 2026</div>
+                  <div class="text-xs mt-0.5" style="color: var(--muted)">اليوم — 08:00 صباحاً</div>
+                </div>
+                <span class="tag tag-green self-start">اليوم</span>
+              </div>
+              <div class="flex gap-3 p-3 rounded-xl" style="background: var(--card2)">
+                <div
+                  class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 text-lg"
+                >
+                  📱
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm font-semibold text-white truncate">ريلز: خلف الكواليس</div>
+                  <div class="text-xs mt-0.5" style="color: var(--muted)">غداً — 07:30 مساءً</div>
+                </div>
+                <span class="tag tag-blue self-start">غداً</span>
+              </div>
+              <div class="flex gap-3 p-3 rounded-xl" style="background: var(--card2)">
+                <div
+                  class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 text-lg"
+                >
+                  💼
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm font-semibold text-white truncate">مقال: استراتيجية 2026</div>
+                  <div class="text-xs mt-0.5" style="color: var(--muted)">
+                    19 مارس — 10:00 صباحاً
+                  </div>
+                </div>
+                <span class="tag tag-orange self-start">بعد يومين</span>
+              </div>
+              <div class="flex gap-3 p-3 rounded-xl" style="background: var(--card2)">
+                <div
+                  class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 text-lg"
+                >
+                  🎯
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm font-semibold text-white truncate">
+                    إعلان مسابقة ربيع 2026
+                  </div>
+                  <div class="text-xs mt-0.5" style="color: var(--muted)">
+                    22 مارس — 12:00 ظهراً
+                  </div>
+                </div>
+                <span class="tag tag-purple self-start">5 أيام</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Insights -->
+          <div
+            class="rounded-2xl p-5 relative overflow-hidden"
+            style="background: var(--card); border: 1px solid var(--border)"
+          >
+            <!-- glow bg -->
+            <div
+              class="absolute inset-0 pointer-events-none"
+              style="
+                background: radial-gradient(
+                  ellipse at 100% 0%,
+                  rgba(0, 212, 170, 0.06) 0%,
+                  transparent 60%
+                );
+              "
+            ></div>
+            <div class="flex items-center gap-2 mb-4 relative z-10">
+              <div
+                class="w-8 h-8 rounded-lg flex items-center justify-center"
+                style="background: var(--brand-dim)"
+              >
+                <svg
+                  class="w-4 h-4"
+                  style="color: var(--brand)"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-sm">رؤى الذكاء الاصطناعي</h3>
+                <p class="text-xs" style="color: var(--muted)">محدّثة منذ 5 دقائق</p>
+              </div>
+            </div>
+            <div class="space-y-3 relative z-10">
+              <div
+                class="p-3 rounded-xl border-r-2"
+                style="background: var(--card2); border-right-color: var(--brand)"
+              >
+                <div class="text-xs font-bold mb-1" style="color: var(--brand)">🔥 توصية قوية</div>
+                <div class="text-sm" style="color: var(--text)">
+                  انشر اليوم بين 6–8 مساءً لتحقيق أعلى تفاعل. جمهورك أكثر نشاطاً بنسبة 3.2x.
+                </div>
+              </div>
+              <div
+                class="p-3 rounded-xl border-r-2"
+                style="background: var(--card2); border-right-color: #3b82f6"
+              >
+                <div class="text-xs font-bold mb-1 text-blue-400">📈 فرصة نمو</div>
+                <div class="text-sm" style="color: var(--text)">
+                  محتوى الفيديو القصير يحقق 2.8x مشاركة أعلى من الصور الثابتة هذا الشهر.
+                </div>
+              </div>
+              <div
+                class="p-3 rounded-xl border-r-2"
+                style="background: var(--card2); border-right-color: #8b5cf6"
+              >
+                <div class="text-xs font-bold mb-1 text-purple-400">⚡ تحذير</div>
+                <div class="text-sm" style="color: var(--text)">
+                  تراجع تفاعل تويتر X بنسبة 12% هذا الأسبوع. راجع استراتيجية الهاشتاق.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── ROW 5: Audience + Revenue ── -->
+        <div class="reveal grid grid-cols-1 xl:grid-cols-2 gap-5" style="transition-delay: 0.5s">
+          <!-- Audience demographics -->
+          <div
+            class="rounded-2xl p-5"
+            style="background: var(--card); border: 1px solid var(--border)"
+          >
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h3 class="font-bold text-white">ديموغرافيا الجمهور</h3>
+                <p class="text-xs mt-0.5" style="color: var(--muted)">التوزيع العمري والجنس</p>
+              </div>
+            </div>
+            <div id="barChart" style="min-height: 200px"></div>
+          </div>
+
+          <!-- Revenue radar -->
+          <div
+            class="rounded-2xl p-5"
+            style="background: var(--card); border: 1px solid var(--border)"
+          >
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h3 class="font-bold text-white">مؤشرات الأداء الرئيسية</h3>
+                <p class="text-xs mt-0.5" style="color: var(--muted)">
+                  مقارنة الشهر الحالي vs الماضي
+                </p>
+              </div>
+              <div class="flex gap-3 text-xs" style="color: var(--muted)">
+                <span class="flex items-center gap-1">
+                  <span
+                    class="w-2 h-2 rounded-full inline-block"
+                    style="background: var(--brand)"
+                  ></span>
+                  هذا الشهر
+                </span>
+                <span class="flex items-center gap-1">
+                  <span
+                    class="w-2 h-2 rounded-full inline-block"
+                    style="background: #3b82f6"
+                  ></span>
+                  الشهر الماضي
+                </span>
+              </div>
+            </div>
+            <div id="radarChart" style="min-height: 200px"></div>
+          </div>
+        </div>
+
+        <!-- ── ROW 6: Team + Quick actions ── -->
+        <div
+          class="reveal grid grid-cols-1 md:grid-cols-3 gap-5 pb-6"
+          style="transition-delay: 0.6s"
+        >
+          <!-- Team activity -->
+          <div
+            class="rounded-2xl p-5"
+            style="background: var(--card); border: 1px solid var(--border)"
+          >
+            <h3 class="font-bold text-white mb-4">نشاط الفريق</h3>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs text-white"
+                  style="background: linear-gradient(135deg, #3b82f6, #8b5cf6)"
+                >
+                  سم
+                </div>
+                <div class="flex-1">
+                  <div class="text-sm font-semibold text-white">سارة المطيري</div>
+                  <div class="text-xs" style="color: var(--muted)">نشرت 3 منشورات اليوم</div>
+                </div>
+                <div class="glow-dot"></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs text-white"
+                  style="background: linear-gradient(135deg, #f97316, #ec4899)"
+                >
+                  مع
+                </div>
+                <div class="flex-1">
+                  <div class="text-sm font-semibold text-white">محمد العتيبي</div>
+                  <div class="text-xs" style="color: var(--muted)">جدول حملة رمضان</div>
+                </div>
+                <div class="w-2 h-2 rounded-full" style="background: #eab308"></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs text-white"
+                  style="background: linear-gradient(135deg, #00d4aa, #3b82f6)"
+                >
+                  نا
+                </div>
+                <div class="flex-1">
+                  <div class="text-sm font-semibold text-white">نورة الأحمدي</div>
+                  <div class="text-xs" style="color: var(--muted)">تصمم محتوى بصري</div>
+                </div>
+                <div class="glow-dot"></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs text-white"
+                  style="background: linear-gradient(135deg, #eab308, #f97316)"
+                >
+                  خع
+                </div>
+                <div class="flex-1">
+                  <div class="text-sm font-semibold text-white">خالد العمري</div>
+                  <div class="text-xs" style="color: var(--muted)">يراجع التقرير الأسبوعي</div>
+                </div>
+                <div class="w-2 h-2 rounded-full" style="background: var(--border)"></div>
+              </div>
+            </div>
+            <button
+              class="mt-4 w-full text-sm font-semibold py-2.5 rounded-xl transition text-center"
+              style="background: var(--card2); color: var(--text)"
+              onmouseover="this.style.background = 'rgba(0,212,170,0.1)'"
+              onmouseout="this.style.background = 'var(--card2)'"
+            >
+              إدارة الفريق
+            </button>
+          </div>
+
+          <!-- Quick actions -->
+          <div
+            class="rounded-2xl p-5"
+            style="background: var(--card); border: 1px solid var(--border)"
+          >
+            <h3 class="font-bold text-white mb-4">إجراءات سريعة</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <button
+                class="flex flex-col items-center gap-2 p-4 rounded-xl text-sm font-semibold transition group"
+                style="background: var(--card2); color: var(--text)"
+                onmouseover="
+                  this.style.background = 'rgba(0,212,170,0.1)';
+                  this.style.color = 'var(--brand)';
+                "
+                onmouseout="
+                  this.style.background = 'var(--card2)';
+                  this.style.color = 'var(--text)';
+                "
+              >
+                <svg
+                  class="w-6 h-6 group-hover:scale-110 transition-transform"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 4v16m8-8H4"
+                  />
+                </svg>
+                منشور جديد
+              </button>
+              <button
+                class="flex flex-col items-center gap-2 p-4 rounded-xl text-sm font-semibold transition group"
+                style="background: var(--card2); color: var(--text)"
+                onmouseover="
+                  this.style.background = 'rgba(59,130,246,0.1)';
+                  this.style.color = '#60a5fa';
+                "
+                onmouseout="
+                  this.style.background = 'var(--card2)';
+                  this.style.color = 'var(--text)';
+                "
+              >
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                  />
+                </svg>
+                تقرير سريع
+              </button>
+              <button
+                class="flex flex-col items-center gap-2 p-4 rounded-xl text-sm font-semibold transition group"
+                style="background: var(--card2); color: var(--text)"
+                onmouseover="
+                  this.style.background = 'rgba(139,92,246,0.1)';
+                  this.style.color = '#a78bfa';
+                "
+                onmouseout="
+                  this.style.background = 'var(--card2)';
+                  this.style.color = 'var(--text)';
+                "
+              >
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"
+                  />
+                </svg>
+                حملة جديدة
+              </button>
+              <button
+                class="flex flex-col items-center gap-2 p-4 rounded-xl text-sm font-semibold transition group"
+                style="background: var(--card2); color: var(--text)"
+                onmouseover="
+                  this.style.background = 'rgba(249,115,22,0.1)';
+                  this.style.color = '#fb923c';
+                "
+                onmouseout="
+                  this.style.background = 'var(--card2)';
+                  this.style.color = 'var(--text)';
+                "
+              >
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  />
+                </svg>
+                تصدير البيانات
+              </button>
+            </div>
+          </div>
+
+          <!-- Mini metrics rings -->
+          <div
+            class="rounded-2xl p-5"
+            style="background: var(--card); border: 1px solid var(--border)"
+          >
+            <h3 class="font-bold text-white mb-4">مؤشرات دائرية</h3>
+            <div class="grid grid-cols-3 gap-4">
+              <div class="flex flex-col items-center gap-2">
+                <svg width="64" height="64" class="metric-ring">
+                  <circle class="ring-bg" cx="32" cy="32" r="26" />
+                  <circle
+                    class="ring-fill"
+                    cx="32"
+                    cy="32"
+                    r="26"
+                    stroke="#00d4aa"
+                    stroke-dasharray="163.4"
+                    stroke-dashoffset="44"
+                    id="ring1"
+                  />
+                </svg>
+                <div class="text-center">
+                  <div class="text-sm font-black text-white">73%</div>
+                  <div class="text-xs" style="color: var(--muted)">النمو</div>
+                </div>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <svg width="64" height="64" class="metric-ring">
+                  <circle class="ring-bg" cx="32" cy="32" r="26" />
+                  <circle
+                    class="ring-fill"
+                    cx="32"
+                    cy="32"
+                    r="26"
+                    stroke="#3b82f6"
+                    stroke-dasharray="163.4"
+                    stroke-dashoffset="20"
+                    id="ring2"
+                  />
+                </svg>
+                <div class="text-center">
+                  <div class="text-sm font-black text-white">88%</div>
+                  <div class="text-xs" style="color: var(--muted)">التفاعل</div>
+                </div>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <svg width="64" height="64" class="metric-ring">
+                  <circle class="ring-bg" cx="32" cy="32" r="26" />
+                  <circle
+                    class="ring-fill"
+                    cx="32"
+                    cy="32"
+                    r="26"
+                    stroke="#8b5cf6"
+                    stroke-dasharray="163.4"
+                    stroke-dashoffset="64"
+                    id="ring3"
+                  />
+                </svg>
+                <div class="text-center">
+                  <div class="text-sm font-black text-white">61%</div>
+                  <div class="text-xs" style="color: var(--muted)">الوصول</div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="mt-5 p-3 rounded-xl flex items-center gap-3"
+              style="background: rgba(0, 212, 170, 0.06); border: 1px solid rgba(0, 212, 170, 0.15)"
+            >
+              <div
+                class="w-2 h-2 rounded-full animate-pulse"
+                style="background: var(--brand)"
+              ></div>
+              <p class="text-xs" style="color: var(--muted)">
+                تحديث تلقائي كل
+                <strong class="text-white">30 ثانية</strong>
+              </p>
+              <div
+                class="toggle on mr-auto"
+                id="autoRefreshToggle"
+                onclick="this.classList.toggle('on')"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end page-dashboard -->
+    </div>
+    <!-- end main-content -->
+
+    <!-- ══════ SCRIPTS ══════ -->
+    <script>
+      // ── Sidebar toggle ──
+      let sidebarOpen = true;
+      function toggleSidebar() {
+        const sb = document.getElementById('sidebar');
+        const mc = document.getElementById('mainContent');
+        const ov = document.getElementById('sidebarOverlay');
+        if (window.innerWidth < 768) {
+          sb.classList.toggle('mobile-open');
+          ov.classList.toggle('show');
+        } else {
+          sidebarOpen = !sidebarOpen;
+          if (!sidebarOpen) {
+            sb.style.transform = 'translateX(260px)';
+            mc.style.marginRight = '0';
+          } else {
+            sb.style.transform = 'translateX(0)';
+            mc.style.marginRight = '260px';
+          }
+        }
+      }
+
+      // ── Nav page switch ──
+      function setPage(name, el) {
+        document.querySelectorAll('.nav-item').forEach((i) => i.classList.remove('active'));
+        el.classList.add('active');
+        document.getElementById('breadcrumb').textContent = el.textContent
+          .trim()
+          .replace(/\n.*/, '');
+      }
+
+      // ── Counter animation ──
+      function animateCounter(el) {
+        const target = parseInt(el.dataset.target);
+        const duration = 1800;
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const ease = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(ease * target).toLocaleString('ar-SA');
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      // ── Sparklines ──
+      function buildSparkline(id, data, color) {
+        const container = document.getElementById(id);
+        if (!container) return;
+        const max = Math.max(...data);
+        data.forEach((v) => {
+          const bar = document.createElement('div');
+          bar.className = 'spark-bar';
+          bar.style.cssText = `height:${(v / max) * 100}%;background:${color};opacity:${0.4 + (v / max) * 0.6}`;
+          container.appendChild(bar);
+        });
+      }
+
+      // ── Chart tab ──
+      let mainChartInstance = null;
+      function switchChartType(type, btn) {
+        document.querySelectorAll('.chart-tab').forEach((b) => {
+          b.style.background = '';
+          b.style.color = 'var(--muted)';
+        });
+        btn.style.background = 'var(--brand-dim)';
+        btn.style.color = 'var(--brand)';
+        if (mainChartInstance) {
+          mainChartInstance.destroy();
+        }
+        buildMainChart(type);
+      }
+
+      // ── Reveal observer ──
+      const revealObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add('visible');
+          });
+        },
+        { threshold: 0.08 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
+
+      // ── Init on load ──
+      window.addEventListener('DOMContentLoaded', () => {
+        // Counters
+        setTimeout(() => {
+          document.querySelectorAll('.counter-num').forEach((el) => animateCounter(el));
+        }, 300);
+
+        // Sparklines
+        buildSparkline('spark1', [30, 45, 35, 60, 48, 72, 65, 80, 70, 90, 85, 95], 'var(--brand)');
+        buildSparkline('spark2', [20, 40, 55, 35, 65, 50, 75, 60, 80, 70, 88, 92], '#3b82f6');
+        buildSparkline('spark3', [50, 45, 65, 55, 70, 60, 75, 65, 60, 80, 72, 85], '#f97316');
+        buildSparkline('spark4', [35, 45, 40, 55, 50, 65, 60, 70, 68, 75, 80, 88], '#8b5cf6');
+
+        // Charts
+        buildMainChart('area');
+        buildDonut();
+        buildHeatmap();
+        buildBarChart();
+        buildRadarChart();
+
+        // Active tab style
+        document.querySelector('.chart-tab').style.background = 'var(--brand-dim)';
+        document.querySelector('.chart-tab').style.color = 'var(--brand)';
+      });
+
+      // ── Main Chart (ApexCharts) ──
+      function buildMainChart(type) {
+        const weeks = [
+          'الأسبوع 1',
+          'الأسبوع 2',
+          'الأسبوع 3',
+          'الأسبوع 4',
+          'الأسبوع 5',
+          'الأسبوع 6',
+          'الأسبوع 7',
+          'الأسبوع 8',
+          'الأسبوع 9',
+          'الأسبوع 10',
+          'الأسبوع 11',
+          'الأسبوع 12'
+        ];
+        const series = [
+          {
+            name: 'التفاعلات',
+            data: [4200, 5800, 5100, 7200, 6800, 8900, 8100, 10500, 9800, 12200, 11500, 14800]
+          },
+          {
+            name: 'المتابعون الجدد',
+            data: [1800, 2400, 2100, 3200, 2900, 3800, 3500, 4600, 4200, 5500, 5100, 6800]
+          }
+        ];
+        const opts = {
+          series,
+          chart: {
+            type: type === 'area' ? 'area' : type,
+            height: 260,
+            background: 'transparent',
+            toolbar: { show: false },
+            fontFamily: 'Cairo, sans-serif',
+            animations: { enabled: true, speed: 600 }
+          },
+          xaxis: {
+            categories: weeks,
+            labels: { style: { colors: '#64748b', fontFamily: 'Cairo' } },
+            axisBorder: { show: false },
+            axisTicks: { show: false }
+          },
+          yaxis: {
+            labels: {
+              style: { colors: '#64748b', fontFamily: 'Cairo' },
+              formatter: (v) => (v >= 1000 ? (v / 1000).toFixed(1) + 'K' : v)
+            }
+          },
+          grid: { borderColor: '#1e2535', strokeDashArray: 4 },
+          colors: ['#00d4aa', '#3b82f6'],
+          stroke: { curve: 'smooth', width: type === 'bar' ? 0 : 2.5 },
+          fill:
+            type === 'area'
+              ? {
+                  type: 'gradient',
+                  gradient: { shadeIntensity: 1, opacityFrom: 0.3, opacityTo: 0, stops: [0, 100] }
+                }
+              : { opacity: 0.85 },
+          legend: { labels: { colors: '#94a3b8' }, fontFamily: 'Cairo' },
+          tooltip: { theme: 'dark', style: { fontFamily: 'Cairo' } },
+          dataLabels: { enabled: false },
+          markers: type === 'line' ? { size: 4, strokeWidth: 0, fillOpacity: 1 } : { size: 0 },
+          plotOptions: type === 'bar' ? { bar: { columnWidth: '50%', borderRadius: 4 } } : {},
+          theme: { mode: 'dark' }
+        };
+        mainChartInstance = new ApexCharts(document.getElementById('mainChart'), opts);
+        mainChartInstance.render();
+      }
+
+      // ── Donut ──
+      function buildDonut() {
+        new ApexCharts(document.getElementById('donutChart'), {
+          series: [38, 27, 20, 15],
+          labels: ['إنستقرام', 'تويتر X', 'لينكد إن', 'فيسبوك'],
+          chart: {
+            type: 'donut',
+            height: 200,
+            background: 'transparent',
+            fontFamily: 'Cairo, sans-serif'
+          },
+          colors: ['#3b82f6', '#00d4aa', '#8b5cf6', '#f97316'],
+          legend: { show: false },
+          dataLabels: { enabled: false },
+          plotOptions: {
+            pie: {
+              donut: {
+                size: '70%',
+                labels: {
+                  show: true,
+                  total: {
+                    show: true,
+                    label: 'المجموع',
+                    color: '#64748b',
+                    fontFamily: 'Cairo',
+                    fontSize: '11px',
+                    formatter: () => '100%'
+                  },
+                  value: {
+                    color: '#e2e8f0',
+                    fontFamily: 'Cairo',
+                    fontWeight: 700,
+                    fontSize: '18px'
+                  }
+                }
+              }
+            }
+          },
+          tooltip: { theme: 'dark', style: { fontFamily: 'Cairo' } },
+          theme: { mode: 'dark' }
+        }).render();
+      }
+
+      // ── Heatmap ──
+      function buildHeatmap() {
+        const days = ['السبت', 'الجمعة', 'الخميس', 'الأربعاء', 'الثلاثاء', 'الاثنين', 'الأحد'];
+        const hours = ['12ص', '3ص', '6ص', '9ص', '12م', '3م', '6م', '9م'];
+        const series = days.map((day, di) => ({
+          name: day,
+          data: hours.map((h, hi) => ({
+            x: h,
+            y: Math.floor(
+              Math.random() * 80 +
+                (hi === 6 || hi === 7 ? 40 : hi === 4 || hi === 5 ? 20 : 0) +
+                (di === 5 || di === 6 ? 20 : 0)
+            )
+          }))
+        }));
+        new ApexCharts(document.getElementById('heatmapChart'), {
+          series,
+          chart: {
+            type: 'heatmap',
+            height: 200,
+            background: 'transparent',
+            toolbar: { show: false },
+            fontFamily: 'Cairo, sans-serif',
+            animations: { speed: 400 }
+          },
+          colors: ['#00d4aa'],
+          dataLabels: { enabled: false },
+          xaxis: {
+            labels: { style: { colors: '#64748b', fontFamily: 'Cairo', fontSize: '11px' } },
+            axisBorder: { show: false }
+          },
+          yaxis: {
+            labels: { style: { colors: '#64748b', fontFamily: 'Cairo', fontSize: '11px' } }
+          },
+          grid: { show: false },
+          tooltip: { theme: 'dark', style: { fontFamily: 'Cairo' } },
+          plotOptions: {
+            heatmap: {
+              shadeIntensity: 0.9,
+              colorScale: {
+                ranges: [
+                  { from: 0, to: 25, color: '#1e2535', name: 'منخفض' },
+                  { from: 26, to: 60, color: '#00876a', name: 'متوسط' },
+                  { from: 61, to: 100, color: '#00d4aa', name: 'مرتفع' },
+                  { from: 101, to: 200, color: '#a7f3e0', name: 'ذروة' }
+                ]
+              }
+            }
+          },
+          theme: { mode: 'dark' }
+        }).render();
+      }
+
+      // ── Bar chart ──
+      function buildBarChart() {
+        new ApexCharts(document.getElementById('barChart'), {
+          series: [
+            { name: 'ذكور', data: [15, 28, 38, 22, 12, 5] },
+            { name: 'إناث', data: [12, 25, 42, 28, 15, 8] }
+          ],
+          chart: {
+            type: 'bar',
+            height: 200,
+            background: 'transparent',
+            toolbar: { show: false },
+            fontFamily: 'Cairo, sans-serif',
+            stacked: false,
+            animations: { speed: 600 }
+          },
+          xaxis: {
+            categories: ['13-17', '18-24', '25-34', '35-44', '45-54', '55+'],
+            labels: { style: { colors: '#64748b', fontFamily: 'Cairo' } },
+            axisBorder: { show: false }
+          },
+          yaxis: {
+            labels: { style: { colors: '#64748b', fontFamily: 'Cairo' }, formatter: (v) => v + '%' }
+          },
+          colors: ['#3b82f6', '#ec4899'],
+          plotOptions: { bar: { columnWidth: '60%', borderRadius: 4 } },
+          legend: { labels: { colors: '#94a3b8' }, fontFamily: 'Cairo' },
+          grid: { borderColor: '#1e2535', strokeDashArray: 4 },
+          dataLabels: { enabled: false },
+          tooltip: {
+            theme: 'dark',
+            style: { fontFamily: 'Cairo' },
+            y: { formatter: (v) => v + '%' }
+          },
+          theme: { mode: 'dark' }
+        }).render();
+      }
+
+      // ── Radar chart ──
+      function buildRadarChart() {
+        new ApexCharts(document.getElementById('radarChart'), {
+          series: [
+            { name: 'هذا الشهر', data: [88, 73, 91, 65, 82, 78] },
+            { name: 'الشهر الماضي', data: [70, 60, 75, 55, 68, 62] }
+          ],
+          chart: {
+            type: 'radar',
+            height: 200,
+            background: 'transparent',
+            toolbar: { show: false },
+            fontFamily: 'Cairo, sans-serif',
+            animations: { speed: 600 }
+          },
+          xaxis: { categories: ['التفاعل', 'النمو', 'الوصول', 'التحويل', 'المشاركة', 'الرضا'] },
+          colors: ['#00d4aa', '#3b82f6'],
+          fill: { opacity: 0.15 },
+          stroke: { width: 2 },
+          markers: { size: 4 },
+          legend: { labels: { colors: '#94a3b8' }, fontFamily: 'Cairo' },
+          yaxis: { show: false },
+          plotOptions: {
+            radar: { polygons: { strokeColors: '#1e2535', fill: { colors: ['transparent'] } } }
+          },
+          tooltip: { theme: 'dark', style: { fontFamily: 'Cairo' } },
+          theme: { mode: 'dark' }
+        }).render();
+      }
+    </script>
+  </body>
+</html>

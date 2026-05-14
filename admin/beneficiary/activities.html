@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رواد - أنشطتي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                200: '#bfdbfe',
+                300: '#93c5fd',
+                400: '#60a5fa',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                800: '#1e40af',
+                900: '#1e3a8a'
+              }
+            },
+            animation: {
+              float: 'float 8s ease-in-out infinite',
+              'pulse-soft': 'pulse-soft 3s ease-in-out infinite',
+              'slide-up': 'slide-up 0.5s ease-out',
+              glow: 'glow 2s ease-in-out infinite'
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-15px)' }
+              },
+              'pulse-soft': {
+                '0%, 100%': { opacity: 0.5 },
+                '50%': { opacity: 0.8 }
+              },
+              'slide-up': {
+                '0%': { transform: 'translateY(30px)', opacity: 0 },
+                '100%': { transform: 'translateY(0)', opacity: 1 }
+              },
+              glow: {
+                '0%, 100%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.15)' },
+                '50%': { boxShadow: '0 0 40px rgba(59, 130, 246, 0.25)' }
+              }
+            }
+          }
+        }
+      };
+    </script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+      * {
+        font-family: 'Cairo', sans-serif;
+      }
+
+      body {
+        background: linear-gradient(145deg, #0b1a2e 0%, #132b44 50%, #0b1a2e 100%);
+        background-attachment: fixed;
+        position: relative;
+      }
+
+      .bg-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.2;
+        animation: float 20s infinite;
+      }
+
+      .orb-1 {
+        width: 600px;
+        height: 600px;
+        background: linear-gradient(145deg, #3b82f6, #2563eb);
+        top: -200px;
+        right: -100px;
+      }
+
+      .orb-2 {
+        width: 500px;
+        height: 500px;
+        background: linear-gradient(145deg, #60a5fa, #3b82f6);
+        bottom: -200px;
+        left: -150px;
+        animation-delay: -5s;
+        opacity: 0.15;
+      }
+
+      .glass-card {
+        background: rgba(11, 26, 46, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      .glass-nav {
+        background: rgba(11, 26, 46, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      .btn-primary {
+        position: relative;
+        background: linear-gradient(145deg, #3b82f6, #2563eb);
+        border: none;
+        overflow: hidden;
+        transition: all 0.3s;
+        box-shadow: 0 10px 20px -8px rgba(59, 130, 246, 0.4);
+      }
+
+      .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s;
+      }
+
+      .btn-primary:hover::before {
+        left: 100%;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 30px -8px #3b82f6;
+      }
+
+      .nav-link {
+        position: relative;
+        color: #9ca3af;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        right: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #3b82f6, #60a5fa);
+        transition: width 0.3s;
+      }
+
+      .nav-link:hover {
+        color: #3b82f6;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .nav-link.active {
+        color: #3b82f6;
+      }
+
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      .dots-pattern {
+        background-image: radial-gradient(#3b82f6 1px, transparent 1px);
+        background-size: 30px 30px;
+        opacity: 0.1;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .tab-item {
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .tab-item.active {
+        background: linear-gradient(145deg, #3b82f6, #2563eb);
+        color: white;
+        border-color: transparent;
+        box-shadow: 0 10px 20px -8px rgba(59, 130, 246, 0.4);
+      }
+
+      .activity-card {
+        background: rgba(11, 26, 46, 0.6);
+        border: 1px solid rgba(59, 130, 246, 0.15);
+        transition: all 0.3s;
+      }
+
+      .activity-card:hover {
+        border-color: rgba(59, 130, 246, 0.4);
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.2);
+      }
+
+      .badge-upcoming {
+        background: rgba(245, 158, 11, 0.2);
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+      }
+
+      .badge-completed {
+        background: rgba(16, 185, 129, 0.2);
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+      }
+
+      .badge-saved {
+        background: rgba(59, 130, 246, 0.2);
+        color: #3b82f6;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen antialiased relative overflow-x-hidden">
+    <!-- خلفية متحركة -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="absolute inset-0 dots-pattern"></div>
+    </div>
+
+    <!-- نافبار بـ 3 قوائم رئيسية -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 px-4 md:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between h-20">
+          <!-- اللوجو والاسم -->
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-500 flex items-center justify-center"
+            >
+              <i class="fas fa-crown text-white text-lg"></i>
+            </div>
+            <div>
+              <span class="text-white font-bold text-xl">رواد</span>
+              <span class="text-blue-400 text-xs block -mt-1">جامعة نجران</span>
+            </div>
+          </div>
+
+          <!-- القوائم الثلاث الرئيسية -->
+          <div class="hidden md:flex items-center gap-8">
+            <a href="#" class="nav-link text-sm font-medium">الرئيسية</a>
+            <a href="#" class="nav-link active text-sm font-medium">أنشطتي</a>
+            <a href="#" class="nav-link text-sm font-medium">الشهادات</a>
+          </div>
+
+          <!-- أيقونات التنبيه والملف الشخصي -->
+          <div class="flex items-center gap-4">
+            <button class="relative text-gray-300 hover:text-blue-400 transition-colors">
+              <i class="fas fa-bell text-xl"></i>
+              <span
+                class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center"
+              >
+                3
+              </span>
+            </button>
+            <div class="flex items-center gap-3">
+              <div class="text-left hidden sm:block">
+                <p class="text-white text-sm font-medium">بلقيس مهدي</p>
+                <p class="text-blue-400 text-xs">مستفيد</p>
+              </div>
+              <img
+                src="/api/placeholder/40/40"
+                class="w-10 h-10 rounded-full border-2 border-blue-500 cursor-pointer"
+              />
+            </div>
+          </div>
+
+          <!-- زر القائمة للجوال -->
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 text-white flex items-center justify-center"
+          >
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- القائمة المنسدلة للجوال -->
+      <div
+        id="mobile-menu"
+        class="md:hidden hidden absolute top-20 left-0 right-0 glass-card border-t border-blue-500/20 p-4"
+      >
+        <div class="flex flex-col gap-2">
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-white hover:bg-blue-600/10 transition-colors text-right"
+          >
+            الرئيسية
+          </a>
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-white bg-blue-600/20 transition-colors text-right"
+          >
+            أنشطتي
+          </a>
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-white hover:bg-blue-600/10 transition-colors text-right"
+          >
+            الشهادات
+          </a>
+          <div class="border-t border-blue-500/20 my-2"></div>
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-gray-300 hover:bg-blue-600/10 transition-colors text-right"
+          >
+            الملف الشخصي
+          </a>
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-red-400 hover:bg-red-600/10 transition-colors text-right"
+          >
+            تسجيل الخروج
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="relative pt-28 pb-20 px-4 md:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <!-- رأس الصفحة مع الترحيب -->
+        <div
+          class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 animate-slide-up"
+        >
+          <div>
+            <h1 class="text-3xl font-bold text-white mb-2">أنشطتي</h1>
+            <p class="text-gray-400">تابع أنشطتك المسجلة والمحفوظة والمكتملة</p>
+          </div>
+
+          <!-- إحصائيات سريعة -->
+          <div class="flex items-center gap-3">
+            <div class="glass-card rounded-xl px-4 py-2 text-sm">
+              <span class="text-blue-400 font-bold ml-1">12</span>
+              <span class="text-gray-300">إجمالي الأنشطة</span>
+            </div>
+            <div class="glass-card rounded-xl px-4 py-2 text-sm">
+              <span class="text-green-400 font-bold ml-1">45</span>
+              <span class="text-gray-300">ساعة تطوع</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويبات الأنشطة -->
+        <div
+          class="flex gap-2 p-1 bg-black/30 rounded-2xl backdrop-blur-sm border border-blue-500/20 w-fit mb-8 animate-slide-up"
+        >
+          <button
+            id="tab-current"
+            class="tab-item active px-6 py-3 rounded-xl font-medium transition-all flex items-center gap-2"
+          >
+            <i class="fas fa-calendar-check"></i>
+            <span>الأنشطة الحالية</span>
+            <span class="bg-white/20 text-white text-xs rounded-full px-2 py-0.5">4</span>
+          </button>
+          <button
+            id="tab-saved"
+            class="tab-item px-6 py-3 rounded-xl font-medium transition-all flex items-center gap-2"
+          >
+            <i class="fas fa-bookmark"></i>
+            <span>المحفوظة</span>
+            <span class="bg-white/10 text-gray-300 text-xs rounded-full px-2 py-0.5">8</span>
+          </button>
+          <button
+            id="tab-completed"
+            class="tab-item px-6 py-3 rounded-xl font-medium transition-all flex items-center gap-2"
+          >
+            <i class="fas fa-check-circle"></i>
+            <span>المكتملة</span>
+            <span class="bg-white/10 text-gray-300 text-xs rounded-full px-2 py-0.5">12</span>
+          </button>
+        </div>
+
+        <!-- ===== الأنشطة الحالية ===== -->
+        <div id="current-activities" class="space-y-4">
+          <!-- نشاط 1: ورشة عمل الذكاء الاصطناعي -->
+          <div class="activity-card rounded-2xl p-6 animate-slide-up">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="px-3 py-1 bg-purple-500/20 text-purple-400 text-xs rounded-full">
+                    ورشة عمل
+                  </span>
+                  <span class="text-xs text-gray-400">من تنظيم: Tech Club NU</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">
+                  ورشة عمل الذكاء الاصطناعي والتقنيات المستقبلية
+                </h3>
+                <div class="flex flex-wrap gap-4 text-sm text-gray-300 mb-3">
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-calendar-alt text-blue-400"></i>
+                    15 أكتوبر 2026
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-clock text-blue-400"></i>
+                    10:00 ص - 2:00 م
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-map-marker-alt text-blue-400"></i>
+                    كلية علوم الحاسوب، الغرفة 302
+                  </span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="badge-upcoming px-3 py-1 rounded-full text-xs">قريباً</span>
+                  <span class="text-green-400 text-sm">45 مقعداً متاحاً</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn-primary px-6 py-3 rounded-xl text-white text-sm">
+                  عرض التفاصيل
+                </button>
+                <button
+                  class="px-4 py-3 rounded-xl border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors"
+                >
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- نشاط 2: مسابقة البرمجة -->
+          <div class="activity-card rounded-2xl p-6 animate-slide-up" style="animation-delay: 0.1s">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="px-3 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full">
+                    مسابقة
+                  </span>
+                  <span class="text-xs text-gray-400">من تنظيم: نادي البرمجة</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">مسابقة البرمجة السنوية</h3>
+                <div class="flex flex-wrap gap-4 text-sm text-gray-300 mb-3">
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-calendar-alt text-blue-400"></i>
+                    20 أكتوبر 2026
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-clock text-blue-400"></i>
+                    9:00 ص - 5:00 م
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-map-marker-alt text-blue-400"></i>
+                    مختبر 203
+                  </span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="badge-upcoming px-3 py-1 rounded-full text-xs">قريباً</span>
+                  <span class="text-orange-400 text-sm">15 مقعد متبقي</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn-primary px-6 py-3 rounded-xl text-white text-sm">
+                  عرض التفاصيل
+                </button>
+                <button
+                  class="px-4 py-3 rounded-xl border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors"
+                >
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- نشاط 3: حملة تنظيف -->
+          <div class="activity-card rounded-2xl p-6 animate-slide-up" style="animation-delay: 0.2s">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="px-3 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">
+                    تطوع
+                  </span>
+                  <span class="text-xs text-gray-400">من تنظيم: عمادة شؤون الطلاب</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">حملة تنظيف الحرم الجامعي</h3>
+                <div class="flex flex-wrap gap-4 text-sm text-gray-300 mb-3">
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-calendar-alt text-blue-400"></i>
+                    25 أكتوبر 2026
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-clock text-blue-400"></i>
+                    8:00 ص - 12:00 م
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-map-marker-alt text-blue-400"></i>
+                    ساحة الجامعة
+                  </span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="badge-upcoming px-3 py-1 rounded-full text-xs">قريباً</span>
+                  <span class="text-green-400 text-sm">75 مقعداً متاحاً</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn-primary px-6 py-3 rounded-xl text-white text-sm">
+                  عرض التفاصيل
+                </button>
+                <button
+                  class="px-4 py-3 rounded-xl border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors"
+                >
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== الأنشطة المحفوظة ===== (مخفية افتراضياً) -->
+        <div id="saved-activities" class="space-y-4 hidden">
+          <!-- نشاط محفوظ 1 -->
+          <div class="activity-card rounded-2xl p-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="px-3 py-1 bg-yellow-500/20 text-yellow-400 text-xs rounded-full">
+                    ندوة
+                  </span>
+                  <span class="text-xs text-gray-400">من تنظيم: كلية الإدارة</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">ندوة مهارات القيادة</h3>
+                <div class="flex flex-wrap gap-4 text-sm text-gray-300 mb-3">
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-calendar-alt text-blue-400"></i>
+                    5 نوفمبر 2026
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-clock text-blue-400"></i>
+                    11:00 ص - 2:00 م
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-map-marker-alt text-blue-400"></i>
+                    قاعة المؤتمرات
+                  </span>
+                </div>
+                <span class="badge-saved px-3 py-1 rounded-full text-xs">محفوظ</span>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn-primary px-6 py-3 rounded-xl text-white text-sm">
+                  سجل الآن
+                </button>
+                <button
+                  class="px-4 py-3 rounded-xl border border-blue-500/30 text-blue-400 hover:bg-blue-500/10 transition-colors"
+                >
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- نشاط محفوظ 2 -->
+          <div class="activity-card rounded-2xl p-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="px-3 py-1 bg-purple-500/20 text-purple-400 text-xs rounded-full">
+                    ورشة
+                  </span>
+                  <span class="text-xs text-gray-400">من تنظيم: مركز الابتكار</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">
+                  تطوير التطبيقات باستخدام الذكاء الاصطناعي
+                </h3>
+                <div class="flex flex-wrap gap-4 text-sm text-gray-300 mb-3">
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-calendar-alt text-blue-400"></i>
+                    10 نوفمبر 2026
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-clock text-blue-400"></i>
+                    1:00 م - 5:00 م
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <i class="fas fa-map-marker-alt text-blue-400"></i>
+                    مختبر 305
+                  </span>
+                </div>
+                <span class="badge-saved px-3 py-1 rounded-full text-xs">محفوظ</span>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn-primary px-6 py-3 rounded-xl text-white text-sm">
+                  سجل الآن
+                </button>
+                <button
+                  class="px-4 py-3 rounded-xl border border-blue-500/30 text-blue-400 hover:bg-blue-500/10 transition-colors"
+                >
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== الأنشطة المكتملة ===== (مخفية افتراضياً) -->
+        <div id="completed-activities" class="space-y-4 hidden">
+          <!-- نشاط مكتمل 1 -->
+          <div class="activity-card rounded-2xl p-6 opacity-80">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="px-3 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">
+                    تطوع
+                  </span>
+                  <span class="text-xs text-gray-400">مارس 2026</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">مبادرة تشجير الجامعة</h3>
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="badge-completed px-3 py-1 rounded-full text-xs">مكتمل</span>
+                  <span class="text-gray-400 text-sm">+4 ساعات تطوع</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button
+                  class="px-6 py-3 rounded-xl border border-blue-500/30 text-blue-400 hover:bg-blue-500/10 transition-colors text-sm"
+                >
+                  <i class="fas fa-download ml-1"></i>
+                  الشهادة
+                </button>
+                <button
+                  class="px-4 py-3 rounded-xl border border-yellow-500/30 text-yellow-400 hover:bg-yellow-500/10 transition-colors"
+                >
+                  <i class="fas fa-star"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- نشاط مكتمل 2 -->
+          <div class="activity-card rounded-2xl p-6 opacity-80">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="px-3 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full">
+                    دورة
+                  </span>
+                  <span class="text-xs text-gray-400">فبراير 2026</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">أساسيات لغة بايثون</h3>
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="badge-completed px-3 py-1 rounded-full text-xs">مكتمل</span>
+                  <span class="text-gray-400 text-sm">شهادة إتمام</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button
+                  class="px-6 py-3 rounded-xl border border-blue-500/30 text-blue-400 hover:bg-blue-500/10 transition-colors text-sm"
+                >
+                  <i class="fas fa-download ml-1"></i>
+                  الشهادة
+                </button>
+                <button
+                  class="px-4 py-3 rounded-xl border border-yellow-500/30 text-yellow-400 hover:bg-yellow-500/10 transition-colors"
+                >
+                  <i class="fas fa-star"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ترقيم الصفحات -->
+        <div class="flex items-center justify-center gap-2 mt-8">
+          <button
+            class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center hover:bg-blue-500/30 transition-colors"
+          >
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <button
+            class="w-10 h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center"
+          >
+            1
+          </button>
+          <button
+            class="w-10 h-10 rounded-xl bg-black/30 text-gray-400 flex items-center justify-center hover:bg-blue-500/20 transition-colors"
+          >
+            2
+          </button>
+          <button
+            class="w-10 h-10 rounded-xl bg-black/30 text-gray-400 flex items-center justify-center hover:bg-blue-500/20 transition-colors"
+          >
+            3
+          </button>
+          <span class="text-gray-500">...</span>
+          <button
+            class="w-10 h-10 rounded-xl bg-black/30 text-gray-400 flex items-center justify-center hover:bg-blue-500/20 transition-colors"
+          >
+            8
+          </button>
+          <button
+            class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center hover:bg-blue-500/30 transition-colors"
+          >
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // قائمة الجوال
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // إغلاق القائمة عند النقر على رابط
+      document.querySelectorAll('#mobile-menu a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      // تبديل تبويبات الأنشطة
+      const tabCurrent = document.getElementById('tab-current');
+      const tabSaved = document.getElementById('tab-saved');
+      const tabCompleted = document.getElementById('tab-completed');
+      const currentActivities = document.getElementById('current-activities');
+      const savedActivities = document.getElementById('saved-activities');
+      const completedActivities = document.getElementById('completed-activities');
+
+      function setActiveTab(tab) {
+        // إعادة تعيين التيبات
+        tabCurrent.classList.remove('active');
+        tabSaved.classList.remove('active');
+        tabCompleted.classList.remove('active');
+
+        // إخفاء كل الأقسام
+        currentActivities.classList.add('hidden');
+        savedActivities.classList.add('hidden');
+        completedActivities.classList.add('hidden');
+
+        // تفعيل التبويب المحدد
+        if (tab === 'current') {
+          tabCurrent.classList.add('active');
+          currentActivities.classList.remove('hidden');
+        } else if (tab === 'saved') {
+          tabSaved.classList.add('active');
+          savedActivities.classList.remove('hidden');
+        } else if (tab === 'completed') {
+          tabCompleted.classList.add('active');
+          completedActivities.classList.remove('hidden');
+        }
+      }
+
+      tabCurrent.addEventListener('click', () => setActiveTab('current'));
+      tabSaved.addEventListener('click', () => setActiveTab('saved'));
+      tabCompleted.addEventListener('click', () => setActiveTab('completed'));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رواد - أنشطتي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                200: '#bfdbfe',
+                300: '#93c5fd',
+                400: '#60a5fa',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                800: '#1e40af',
+                900: '#1e3a8a'
+              }
+            },
+            animation: {
+              float: 'float 8s ease-in-out infinite',
+              'pulse-soft': 'pulse-soft 3s ease-in-out infinite',
+              'slide-up': 'slide-up 0.5s ease-out'
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-15px)' }
+              },
+              'pulse-soft': {
+                '0%, 100%': { opacity: 0.5 },
+                '50%': { opacity: 0.8 }
+              },
+              'slide-up': {
+                '0%': { transform: 'translateY(30px)', opacity: 0 },
+                '100%': { transform: 'translateY(0)', opacity: 1 }
+              }
+            }
+          }
+        }
+      };
+    </script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+      * {
+        font-family: 'Cairo', sans-serif;
+      }
+
+      body {
+        background: linear-gradient(145deg, #0b1a2e 0%, #132b44 50%, #0b1a2e 100%);
+        background-attachment: fixed;
+        position: relative;
+      }
+
+      .bg-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.2;
+        animation: float 20s infinite;
+      }
+
+      .orb-1 {
+        width: 600px;
+        height: 600px;
+        background: linear-gradient(145deg, #3b82f6, #2563eb);
+        top: -200px;
+        right: -100px;
+      }
+
+      .orb-2 {
+        width: 500px;
+        height: 500px;
+        background: linear-gradient(145deg, #60a5fa, #3b82f6);
+        bottom: -200px;
+        left: -150px;
+        animation-delay: -5s;
+        opacity: 0.15;
+      }
+
+      .glass-card {
+        background: rgba(11, 26, 46, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      .glass-nav {
+        background: rgba(11, 26, 46, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      .stat-card {
+        background: rgba(11, 26, 46, 0.6);
+        border: 1px solid rgba(59, 130, 246, 0.15);
+        transition: all 0.3s;
+      }
+
+      .stat-card:hover {
+        border-color: rgba(59, 130, 246, 0.4);
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.2);
+      }
+
+      .nav-link {
+        position: relative;
+        color: #9ca3af;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        right: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #3b82f6, #60a5fa);
+        transition: width 0.3s;
+      }
+
+      .nav-link:hover {
+        color: #3b82f6;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .nav-link.active {
+        color: #3b82f6;
+      }
+
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      .dots-pattern {
+        background-image: radial-gradient(#3b82f6 1px, transparent 1px);
+        background-size: 30px 30px;
+        opacity: 0.1;
+      }
+
+      .activity-card {
+        background: rgba(11, 26, 46, 0.6);
+        border: 1px solid rgba(59, 130, 246, 0.15);
+        transition: all 0.3s;
+      }
+
+      .activity-card:hover {
+        border-color: rgba(59, 130, 246, 0.4);
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.2);
+      }
+
+      .badge-upcoming {
+        background: rgba(245, 158, 11, 0.2);
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+      }
+
+      .badge-completed {
+        background: rgba(16, 185, 129, 0.2);
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+      }
+
+      .badge-saved {
+        background: rgba(59, 130, 246, 0.2);
+        color: #3b82f6;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+      }
+
+      .badge-attended {
+        background: rgba(139, 92, 246, 0.2);
+        color: #8b5cf6;
+        border: 1px solid rgba(139, 92, 246, 0.3);
+      }
+
+      .community-card {
+        background: rgba(11, 26, 46, 0.5);
+        border: 1px solid rgba(59, 130, 246, 0.1);
+        transition: all 0.3s;
+      }
+
+      .community-card:hover {
+        border-color: rgba(59, 130, 246, 0.3);
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.15);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen antialiased relative overflow-x-hidden">
+    <!-- خلفية متحركة -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="absolute inset-0 dots-pattern"></div>
+    </div>
+
+    <!-- نافبار -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 px-4 md:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between h-20">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-500 flex items-center justify-center"
+            >
+              <i class="fas fa-crown text-white text-lg"></i>
+            </div>
+            <div>
+              <span class="text-white font-bold text-xl">رواد</span>
+              <span class="text-blue-400 text-xs block -mt-1">جامعة نجران</span>
+            </div>
+          </div>
+
+          <div class="hidden md:flex items-center gap-8">
+            <a href="#" class="nav-link text-sm font-medium">الرئيسية</a>
+            <a href="#" class="nav-link active text-sm font-medium">أنشطتي</a>
+            <a href="#" class="nav-link text-sm font-medium">الشهادات</a>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <button class="relative text-gray-300 hover:text-blue-400 transition-colors">
+              <i class="fas fa-bell text-xl"></i>
+              <span
+                class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center"
+              >
+                3
+              </span>
+            </button>
+            <div class="flex items-center gap-3">
+              <div class="text-left hidden sm:block">
+                <p class="text-white text-sm font-medium">بلقيس مهدي</p>
+                <p class="text-blue-400 text-xs">مستفيد</p>
+              </div>
+              <img
+                src="/api/placeholder/40/40"
+                class="w-10 h-10 rounded-full border-2 border-blue-500 cursor-pointer"
+              />
+            </div>
+          </div>
+
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 text-white flex items-center justify-center"
+          >
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="md:hidden hidden absolute top-20 left-0 right-0 glass-card border-t border-blue-500/20 p-4"
+      >
+        <div class="flex flex-col gap-2">
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-white hover:bg-blue-600/10 transition-colors text-right"
+          >
+            الرئيسية
+          </a>
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-white bg-blue-600/20 transition-colors text-right"
+          >
+            أنشطتي
+          </a>
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-white hover:bg-blue-600/10 transition-colors text-right"
+          >
+            الشهادات
+          </a>
+          <div class="border-t border-blue-500/20 my-2"></div>
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-gray-300 hover:bg-blue-600/10 transition-colors text-right"
+          >
+            الملف الشخصي
+          </a>
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-red-400 hover:bg-red-600/10 transition-colors text-right"
+          >
+            تسجيل الخروج
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="relative pt-28 pb-20 px-4 md:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <!-- عنوان الصفحة -->
+        <div class="mb-8 animate-slide-up">
+          <h1 class="text-3xl font-bold text-white mb-2">متابعة أنشطتي</h1>
+          <p class="text-gray-400">إبقى على اطلاع في جميع النشاطات المسجل بها</p>
+        </div>
+
+        <!-- بطاقات الإحصائيات -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 animate-slide-up">
+          <div class="stat-card rounded-2xl p-6 text-center">
+            <div class="text-3xl font-bold text-blue-400 mb-2">4</div>
+            <div class="text-sm text-gray-300">الشهادات</div>
+            <div class="w-12 h-1 bg-blue-500/50 rounded-full mx-auto mt-3"></div>
+          </div>
+          <div class="stat-card rounded-2xl p-6 text-center">
+            <div class="text-3xl font-bold text-green-400 mb-2">45</div>
+            <div class="text-sm text-gray-300">ساعات التطوع</div>
+            <div class="w-12 h-1 bg-green-500/50 rounded-full mx-auto mt-3"></div>
+          </div>
+          <div class="stat-card rounded-2xl p-6 text-center">
+            <div class="text-3xl font-bold text-purple-400 mb-2">2</div>
+            <div class="text-sm text-gray-300">الأنشطة المحفوظة</div>
+            <div class="w-12 h-1 bg-purple-500/50 rounded-full mx-auto mt-3"></div>
+          </div>
+          <div class="stat-card rounded-2xl p-6 text-center">
+            <div class="text-3xl font-bold text-orange-400 mb-2">12</div>
+            <div class="text-sm text-gray-300">إجمالي الأنشطة</div>
+            <div class="w-12 h-1 bg-orange-500/50 rounded-full mx-auto mt-3"></div>
+          </div>
+        </div>
+
+        <!-- شريط البحث والفلترة -->
+        <div class="glass-card rounded-2xl p-4 mb-8 animate-slide-up">
+          <div class="flex flex-col md:flex-row gap-4">
+            <div class="flex-1 relative">
+              <i class="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+              <input
+                type="text"
+                placeholder="ابحث عن نشاط..."
+                class="w-full bg-black/30 border border-blue-500/20 rounded-xl py-3 pr-12 pl-4 text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none transition-all"
+              />
+            </div>
+            <select
+              class="md:w-48 bg-black/30 border border-blue-500/20 rounded-xl py-3 px-4 text-white focus:border-blue-500 focus:outline-none"
+            >
+              <option>جميع الأنشطة</option>
+              <option>رياضة</option>
+              <option>تطوع</option>
+              <option>ندوة</option>
+              <option>ورشة عمل</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- الأنشطة المسجل بها حاليا -->
+        <div class="mb-10 animate-slide-up">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold text-white">الأنشطة المسجل بها حالياً</h2>
+            <span class="text-blue-400 text-sm">3 أنشطة</span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- نشاط 1: تحدي اللياقة البدنية -->
+            <div class="activity-card rounded-2xl p-5">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex-1">
+                  <div class="flex items-center gap-3 mb-2">
+                    <span class="px-3 py-1 bg-orange-500/20 text-orange-400 text-xs rounded-full">
+                      رياضة
+                    </span>
+                    <span class="text-xs text-gray-400">#تحدي_اللياقة</span>
+                  </div>
+                  <h3 class="text-xl font-bold text-white mb-2">تحدي اللياقة البدنية</h3>
+                  <p class="text-gray-400 text-sm mb-3">
+                    تتنافس في تحديات لياقة بدنية متنوعة واربعة جوانب منفردة.
+                  </p>
+                  <div class="flex items-center gap-4 text-sm text-gray-300">
+                    <span class="flex items-center gap-1">
+                      <i class="fas fa-calendar-alt text-blue-400"></i>
+                      2026-03-25
+                    </span>
+                    <span class="flex items-center gap-1">
+                      <i class="fas fa-clock text-blue-400"></i>
+                      1:00 مساءً
+                    </span>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <span class="badge-upcoming px-3 py-1.5 rounded-full text-xs h-fit">قريباً</span>
+                  <button
+                    class="px-4 py-2 rounded-xl border border-blue-500/30 text-blue-400 hover:bg-blue-500/10 transition-colors text-sm"
+                  >
+                    تحقق للانضمام
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- نشاط 2: حملة تنظيف الحرم الجامعي -->
+            <div class="activity-card rounded-2xl p-5">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex-1">
+                  <div class="flex items-center gap-3 mb-2">
+                    <span class="px-3 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">
+                      تطوع
+                    </span>
+                    <span class="text-xs text-gray-400">#بيئة</span>
+                  </div>
+                  <h3 class="text-xl font-bold text-white mb-2">حملة تنظيف الحرم الجامعي</h3>
+                  <p class="text-gray-400 text-sm mb-3">
+                    انضم إلى زملائك المستفيدين لحمل حرمنا الجامعي. انتقاء وأكثر خصبة. احصل على ساعات
+                    تطوعية أثناء المساهمة في البيئة.
+                  </p>
+                  <div class="flex items-center gap-4 text-sm text-gray-300">
+                    <span class="flex items-center gap-1">
+                      <i class="fas fa-calendar-alt text-blue-400"></i>
+                      2026-03-25
+                    </span>
+                    <span class="flex items-center gap-1">
+                      <i class="fas fa-clock text-blue-400"></i>
+                      1:00 مساءً
+                    </span>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <span class="badge-upcoming px-3 py-1.5 rounded-full text-xs h-fit">قريباً</span>
+                  <button
+                    class="px-4 py-2 rounded-xl border border-blue-500/30 text-blue-400 hover:bg-blue-500/10 transition-colors text-sm"
+                  >
+                    تحقق للانضمام
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- نشاط 3: ندوة الذكاء الاصطناعي -->
+            <div class="activity-card rounded-2xl p-5">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex-1">
+                  <div class="flex items-center gap-3 mb-2">
+                    <span class="px-3 py-1 bg-purple-500/20 text-purple-400 text-xs rounded-full">
+                      ندوة
+                    </span>
+                    <span class="text-xs text-gray-400">#AI</span>
+                  </div>
+                  <h3 class="text-xl font-bold text-white mb-2">ندوة الذكاء الاصطناعي</h3>
+                  <p class="text-gray-400 text-sm mb-3">
+                    استكشف كيف يغير الذكاء الاصطناعي التعليم وما يعنيه ذلك.
+                  </p>
+                  <div class="flex items-center gap-4 text-sm text-gray-300">
+                    <span class="flex items-center gap-1">
+                      <i class="fas fa-calendar-alt text-blue-400"></i>
+                      2026-03-25
+                    </span>
+                    <span class="flex items-center gap-1">
+                      <i class="fas fa-clock text-blue-400"></i>
+                      1:00 مساءً
+                    </span>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <span class="badge-upcoming px-3 py-1.5 rounded-full text-xs h-fit">قريباً</span>
+                  <button
+                    class="px-4 py-2 rounded-xl border border-blue-500/30 text-blue-400 hover:bg-blue-500/10 transition-colors text-sm"
+                  >
+                    تحقق للانضمام
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- الأنشطة المحفوظة وأنشطة تم حضورها (صف مزدوج) -->
+        <div class="grid lg:grid-cols-2 gap-6 mb-10 animate-slide-up">
+          <!-- الأنشطة المحفوظة -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xl font-bold text-white">الأنشطة المحفوظة</h2>
+              <span class="text-blue-400 text-sm">2 أنشطة</span>
+            </div>
+            <div class="space-y-3">
+              <!-- نشاط محفوظ 1: ريادة الأعمال -->
+              <div class="community-card rounded-xl p-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                    <i class="fas fa-briefcase text-blue-400"></i>
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="text-white font-medium">ريادة الأعمال</h4>
+                    <p class="text-xs text-gray-400">أفكار مشاريع وتخطيط الأعمال استثمارية</p>
+                    <div class="flex items-center gap-3 mt-2 text-xs">
+                      <span class="text-gray-500">
+                        <i class="fas fa-users ml-1 text-blue-400"></i>
+                        456 عضو
+                      </span>
+                      <span class="badge-saved px-2 py-0.5 rounded-full">محفوظ</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- نشاط محفوظ 2: الأدب والشعر -->
+              <div class="community-card rounded-xl p-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-pink-500/20 flex items-center justify-center">
+                    <i class="fas fa-feather text-pink-400"></i>
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="text-white font-medium">الأدب والشعر</h4>
+                    <p class="text-xs text-gray-400">مشاركة الأعمال الأدبية والشعرية</p>
+                    <div class="flex items-center gap-3 mt-2 text-xs">
+                      <span class="text-gray-500">
+                        <i class="fas fa-users ml-1 text-pink-400"></i>
+                        456 عضو
+                      </span>
+                      <span class="badge-saved px-2 py-0.5 rounded-full">محفوظ</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- أنشطة تم حضورها -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xl font-bold text-white">أنشطة تم حضورها</h2>
+              <span class="text-blue-400 text-sm">3 أنشطة</span>
+            </div>
+            <div class="space-y-3">
+              <!-- نشاط تم حضوره 1: الرياضيات والإحصاء -->
+              <div class="community-card rounded-xl p-4">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center"
+                  >
+                    <i class="fas fa-calculator text-green-400"></i>
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="text-white font-medium">الرياضيات والإحصاء</h4>
+                    <p class="text-xs text-gray-400">حل المسائل الرياضية والإحصائية المعقدة</p>
+                    <div class="flex items-center gap-3 mt-2 text-xs">
+                      <span class="text-gray-500">
+                        <i class="fas fa-users ml-1 text-green-400"></i>
+                        456 عضو
+                      </span>
+                      <span class="badge-attended px-2 py-0.5 rounded-full">تم الحضور</span>
+                    </div>
+                  </div>
+                </div>
+                <button
+                  class="mt-2 text-xs text-yellow-400 hover:text-yellow-300 transition-colors"
+                >
+                  <i class="fas fa-star ml-1"></i>
+                  تقييم النشاط
+                </button>
+              </div>
+
+              <!-- نشاط تم حضوره 2: التصوير الفوتوغرافي -->
+              <div class="community-card rounded-xl p-4">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center"
+                  >
+                    <i class="fas fa-camera text-purple-400"></i>
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="text-white font-medium">التصوير الفوتوغرافي</h4>
+                    <p class="text-xs text-gray-400">مشاركة الصور وتقنيات التصوير الإبداعي</p>
+                    <div class="flex items-center gap-3 mt-2 text-xs">
+                      <span class="text-gray-500">
+                        <i class="fas fa-users ml-1 text-purple-400"></i>
+                        436 عضو
+                      </span>
+                      <span class="badge-attended px-2 py-0.5 rounded-full">تم الحضور</span>
+                    </div>
+                  </div>
+                </div>
+                <button
+                  class="mt-2 text-xs text-yellow-400 hover:text-yellow-300 transition-colors"
+                >
+                  <i class="fas fa-star ml-1"></i>
+                  تقييم النشاط
+                </button>
+              </div>
+
+              <!-- نشاط تم حضوره 3: البيئة والاستدامة -->
+              <div class="community-card rounded-xl p-4">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center"
+                  >
+                    <i class="fas fa-leaf text-green-400"></i>
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="text-white font-medium">البيئة والاستدامة</h4>
+                    <p class="text-xs text-gray-400">مناقشة القضايا البيئية والحلول المستدامة</p>
+                    <div class="flex items-center gap-3 mt-2 text-xs">
+                      <span class="text-gray-500">
+                        <i class="fas fa-users ml-1 text-green-400"></i>
+                        456 عضو
+                      </span>
+                      <span class="badge-attended px-2 py-0.5 rounded-full">تم الحضور</span>
+                    </div>
+                  </div>
+                </div>
+                <button
+                  class="mt-2 text-xs text-yellow-400 hover:text-yellow-300 transition-colors"
+                >
+                  <i class="fas fa-star ml-1"></i>
+                  تقييم النشاط
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- باقي المجتمعات (شبكة 4 أعمدة) -->
+        <div class="mb-8 animate-slide-up">
+          <h2 class="text-xl font-bold text-white mb-4">مجتمعات قد تهمك</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <!-- الزراعة والنباتات -->
+            <div class="community-card rounded-xl p-3">
+              <i class="fas fa-seedling text-green-400 mb-2"></i>
+              <h4 class="text-white font-medium">الزراعة والنباتات</h4>
+              <p class="text-xs text-gray-400">علوم</p>
+              <p class="text-xs text-gray-500 mt-1">456 عضو</p>
+            </div>
+            <!-- الموسيقى والفن -->
+            <div class="community-card rounded-xl p-3">
+              <i class="fas fa-music text-purple-400 mb-2"></i>
+              <h4 class="text-white font-medium">الموسيقى والفن</h4>
+              <p class="text-xs text-gray-400">فنون</p>
+              <p class="text-xs text-gray-500 mt-1">456 عضو</p>
+            </div>
+            <!-- الرياضة والصحة -->
+            <div class="community-card rounded-xl p-3">
+              <i class="fas fa-dumbbell text-orange-400 mb-2"></i>
+              <h4 class="text-white font-medium">الرياضة والصحة</h4>
+              <p class="text-xs text-gray-400">رياضة</p>
+              <p class="text-xs text-gray-500 mt-1">456 عضو</p>
+            </div>
+            <!-- التصوير الفوتوغرافي -->
+            <div class="community-card rounded-xl p-3">
+              <i class="fas fa-camera text-blue-400 mb-2"></i>
+              <h4 class="text-white font-medium">التصوير الفوتوغرافي</h4>
+              <p class="text-xs text-gray-400">فنون</p>
+              <p class="text-xs text-gray-500 mt-1">436 عضو</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ترقيم الصفحات -->
+        <div class="flex items-center justify-center gap-2 mt-8">
+          <button
+            class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center hover:bg-blue-500/30 transition-colors"
+          >
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <button
+            class="w-10 h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center"
+          >
+            1
+          </button>
+          <button
+            class="w-10 h-10 rounded-xl bg-black/30 text-gray-400 flex items-center justify-center hover:bg-blue-500/20 transition-colors"
+          >
+            2
+          </button>
+          <button
+            class="w-10 h-10 rounded-xl bg-black/30 text-gray-400 flex items-center justify-center hover:bg-blue-500/20 transition-colors"
+          >
+            3
+          </button>
+          <span class="text-gray-500">...</span>
+          <button
+            class="w-10 h-10 rounded-xl bg-black/30 text-gray-400 flex items-center justify-center hover:bg-blue-500/20 transition-colors"
+          >
+            8
+          </button>
+          <button
+            class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center hover:bg-blue-500/30 transition-colors"
+          >
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // قائمة الجوال
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('#mobile-menu a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    </script>
+  </body>
+</html>

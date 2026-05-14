@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رواد - بيانات المستفيدين</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                200: '#bfdbfe',
+                300: '#93c5fd',
+                400: '#60a5fa',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                800: '#1e40af',
+                900: '#1e3a8a'
+              }
+            },
+            animation: {
+              float: 'float 8s ease-in-out infinite',
+              'pulse-soft': 'pulse-soft 3s ease-in-out infinite',
+              'slide-up': 'slide-up 0.5s ease-out'
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-15px)' }
+              },
+              'pulse-soft': {
+                '0%, 100%': { opacity: 0.5 },
+                '50%': { opacity: 0.8 }
+              },
+              'slide-up': {
+                '0%': { transform: 'translateY(30px)', opacity: 0 },
+                '100%': { transform: 'translateY(0)', opacity: 1 }
+              }
+            }
+          }
+        }
+      };
+    </script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+      * {
+        font-family: 'Cairo', sans-serif;
+      }
+
+      body {
+        background: linear-gradient(145deg, #0b1a2e 0%, #132b44 50%, #0b1a2e 100%);
+        background-attachment: fixed;
+        position: relative;
+      }
+
+      .bg-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.2;
+        animation: float 20s infinite;
+      }
+
+      .orb-1 {
+        width: 600px;
+        height: 600px;
+        background: linear-gradient(145deg, #3b82f6, #2563eb);
+        top: -200px;
+        right: -100px;
+      }
+
+      .orb-2 {
+        width: 500px;
+        height: 500px;
+        background: linear-gradient(145deg, #60a5fa, #3b82f6);
+        bottom: -200px;
+        left: -150px;
+        animation-delay: -5s;
+        opacity: 0.15;
+      }
+
+      .glass-card {
+        background: rgba(11, 26, 46, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      .glass-nav {
+        background: rgba(11, 26, 46, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      .btn-primary {
+        position: relative;
+        background: linear-gradient(145deg, #3b82f6, #2563eb);
+        border: none;
+        overflow: hidden;
+        transition: all 0.3s;
+        box-shadow: 0 10px 20px -8px rgba(59, 130, 246, 0.4);
+      }
+
+      .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s;
+      }
+
+      .btn-primary:hover::before {
+        left: 100%;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 30px -8px #3b82f6;
+      }
+
+      .stat-card {
+        background: rgba(11, 26, 46, 0.6);
+        border: 1px solid rgba(59, 130, 246, 0.15);
+        transition: all 0.3s;
+      }
+
+      .stat-card:hover {
+        border-color: rgba(59, 130, 246, 0.4);
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.2);
+      }
+
+      .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+        color: #9ca3af;
+        transition: all 0.3s;
+        white-space: nowrap;
+      }
+
+      .sidebar-link:hover {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+      }
+
+      .sidebar-link.active {
+        background: linear-gradient(145deg, #3b82f6, #2563eb);
+        color: white;
+        box-shadow: 0 10px 20px -8px rgba(59, 130, 246, 0.4);
+      }
+
+      .dots-pattern {
+        background-image: radial-gradient(#3b82f6 1px, transparent 1px);
+        background-size: 30px 30px;
+        opacity: 0.1;
+      }
+
+      .upload-area {
+        border: 2px dashed rgba(59, 130, 246, 0.3);
+        transition: all 0.3s;
+      }
+
+      .upload-area:hover {
+        border-color: #3b82f6;
+        background: rgba(59, 130, 246, 0.05);
+      }
+
+      .beneficiary-table tr:hover {
+        background: rgba(59, 130, 246, 0.05);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen antialiased relative overflow-x-hidden">
+    <!-- خلفية متحركة -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="absolute inset-0 dots-pattern"></div>
+    </div>
+
+    <!-- Overlay للجوال -->
+    <div
+      id="overlay"
+      class="fixed inset-0 overlay hidden lg:hidden z-40"
+      style="background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px)"
+    ></div>
+
+    <!-- Sidebar -->
+    <aside
+      id="sidebar"
+      class="fixed top-0 right-0 z-50 h-screen sidebar-transition glass-card border-l border-blue-500/20"
+      style="width: 280px; transform: translateX(0); transition: transform 0.3s ease-in-out"
+    >
+      <div class="relative h-full overflow-y-auto">
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-500 flex items-center justify-center"
+              >
+                <i class="fas fa-crown text-white text-lg"></i>
+              </div>
+              <div>
+                <span class="text-white font-bold text-xl">رواد</span>
+                <span class="text-blue-400 text-xs block">جامعة نجران</span>
+              </div>
+            </div>
+            <button
+              id="closeSidebarBtn"
+              class="lg:hidden w-8 h-8 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors flex items-center justify-center"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+
+          <div class="space-y-1">
+            <a href="#" class="sidebar-link">
+              <i class="fas fa-tachometer-alt w-6"></i>
+              <span>لوحة التحكم</span>
+            </a>
+            <a href="#" class="sidebar-link active">
+              <i class="fas fa-users w-6"></i>
+              <span>بيانات المستفيدين</span>
+            </a>
+            <a href="#" class="sidebar-link">
+              <i class="fas fa-calendar-plus w-6"></i>
+              <span>إدارة الأنشطة</span>
+            </a>
+            <a href="#" class="sidebar-link">
+              <i class="fas fa-check-circle w-6"></i>
+              <span>موافقات الفعاليات</span>
+            </a>
+            <a href="#" class="sidebar-link">
+              <i class="fas fa-qrcode w-6"></i>
+              <span>تتبع الحضور</span>
+            </a>
+            <a href="#" class="sidebar-link">
+              <i class="fas fa-hand-holding-heart w-6"></i>
+              <span>التحقق من التطوع</span>
+            </a>
+            <a href="#" class="sidebar-link">
+              <i class="fas fa-bell w-6"></i>
+              <span>التنبيهات الرسمية</span>
+            </a>
+            <a href="#" class="sidebar-link">
+              <i class="fas fa-archive w-6"></i>
+              <span>السجلات المؤرشفة</span>
+            </a>
+          </div>
+
+          <div class="absolute bottom-6 right-6 left-6">
+            <div class="glass-card rounded-xl p-4">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center">
+                  <i class="fas fa-user-shield text-blue-400 text-sm"></i>
+                </div>
+                <div>
+                  <p class="text-white text-sm font-medium">شؤون الطلاب</p>
+                  <p class="text-blue-400 text-xs">Admin Portal</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- نافبار علوي -->
+    <nav
+      id="navbar"
+      class="glass-nav fixed top-0 left-0 right-0 z-30 transition-all duration-300"
+      style="margin-right: 280px"
+    >
+      <div class="px-6 h-20 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <button id="toggleSidebarBtn" class="text-gray-400 hover:text-blue-400 transition-colors">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+          <h1 class="text-xl font-bold text-white">بيانات المستفيدين</h1>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button class="relative text-gray-300 hover:text-blue-400 transition-colors">
+            <i class="fas fa-bell text-xl"></i>
+            <span
+              class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center"
+            >
+              5
+            </span>
+          </button>
+
+          <div class="flex items-center gap-3">
+            <div class="text-left hidden sm:block">
+              <p class="text-white text-sm font-medium">د. أحمد الغامدي</p>
+              <p class="text-blue-400 text-xs">مدير النظام</p>
+            </div>
+            <img
+              src="/api/placeholder/40/40"
+              class="w-10 h-10 rounded-full border-2 border-blue-500"
+            />
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main
+      id="main"
+      class="transition-all duration-300 min-h-screen"
+      style="margin-right: 280px; padding-top: 80px"
+    >
+      <div class="p-6">
+        <!-- عنوان الصفحة مع breadcrumb -->
+        <div class="mb-8 animate-slide-up">
+          <div class="flex items-center gap-2 text-sm text-gray-400 mb-2">
+            <a href="#" class="hover:text-blue-400">الرئيسية</a>
+            <i class="fas fa-chevron-left text-xs"></i>
+            <span class="text-blue-400">بيانات المستفيدين</span>
+          </div>
+          <h2 class="text-2xl font-bold text-white">إدارة المستفيدين</h2>
+          <p class="text-gray-400">عرض وإدارة بيانات المستفيدين واستيراد البيانات</p>
+        </div>
+
+        <!-- إحصائيات سريعة -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 animate-slide-up">
+          <div class="stat-card rounded-2xl p-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
+                <i class="fas fa-users text-blue-400"></i>
+              </div>
+              <div>
+                <p class="text-gray-400 text-xs">إجمالي المستفيدين</p>
+                <p class="text-white text-2xl font-bold">١٬٢٤٥</p>
+              </div>
+            </div>
+          </div>
+          <div class="stat-card rounded-2xl p-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
+                <i class="fas fa-user-graduate text-green-400"></i>
+              </div>
+              <div>
+                <p class="text-gray-400 text-xs">طلاب</p>
+                <p class="text-white text-2xl font-bold">٩٨٠</p>
+              </div>
+            </div>
+          </div>
+          <div class="stat-card rounded-2xl p-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center">
+                <i class="fas fa-user-tie text-purple-400"></i>
+              </div>
+              <div>
+                <p class="text-gray-400 text-xs">موظفين</p>
+                <p class="text-white text-2xl font-bold">٢٦٥</p>
+              </div>
+            </div>
+          </div>
+          <div class="stat-card rounded-2xl p-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center">
+                <i class="fas fa-user-plus text-orange-400"></i>
+              </div>
+              <div>
+                <p class="text-gray-400 text-xs">جديد هذا الشهر</p>
+                <p class="text-white text-2xl font-bold">٤٥</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- صف مزدوج: التحقق من الهوية واستيراد البيانات -->
+        <div class="grid lg:grid-cols-2 gap-6 mb-8">
+          <!-- بطاقة التحقق من الهوية الأكاديمية -->
+          <div class="glass-card rounded-3xl p-6 animate-slide-up">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
+                <i class="fas fa-id-card text-blue-400"></i>
+              </div>
+              <h3 class="text-lg font-bold text-white">التحقق من الهوية الأكاديمية</h3>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">رقم الهوية الجامعية</label>
+                <input
+                  type="text"
+                  placeholder="مثال: 441200345"
+                  class="w-full bg-black/30 border border-blue-500/20 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none transition-all"
+                />
+              </div>
+
+              <button
+                class="btn-primary w-full py-3 rounded-xl text-white font-medium flex items-center justify-center gap-2"
+              >
+                <i class="fas fa-check-circle"></i>
+                <span>تحقق من الهوية</span>
+              </button>
+
+              <div class="text-center text-sm text-gray-400">
+                أو
+                <a href="#" class="text-blue-400 hover:text-blue-300">إضافة مستفيد جديد</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- بطاقة استيراد بيانات الطلاب -->
+          <div class="glass-card rounded-3xl p-6 animate-slide-up">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
+                <i class="fas fa-file-import text-green-400"></i>
+              </div>
+              <h3 class="text-lg font-bold text-white">استيراد بيانات المستفيدين</h3>
+            </div>
+
+            <div class="space-y-4">
+              <div class="upload-area rounded-2xl p-8 text-center">
+                <i class="fas fa-cloud-upload-alt text-4xl text-blue-400 mb-3"></i>
+                <p class="text-white mb-2">قم بسحب وإسقاط ملفات CSV/Excel هنا</p>
+                <p class="text-xs text-gray-400 mb-4">أقصى حجم للملف 10 ميجابايت</p>
+                <button
+                  class="px-6 py-2 bg-blue-500/20 border border-blue-500/30 rounded-xl text-blue-400 hover:bg-blue-500/30 transition-colors"
+                >
+                  <i class="fas fa-folder-open ml-2"></i>
+                  اختيار ملف
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-gray-400">آخر استيراد:</span>
+                <span class="text-white">منذ ٣ أيام</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- شريط البحث والفلترة -->
+        <div class="glass-card rounded-2xl p-4 mb-6 animate-slide-up">
+          <div class="flex flex-col md:flex-row gap-4">
+            <div class="flex-1 relative">
+              <i class="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+              <input
+                type="text"
+                placeholder="بحث عن مستفيد بالاسم أو الرقم الجامعي..."
+                class="w-full bg-black/30 border border-blue-500/20 rounded-xl py-3 pr-12 pl-4 text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none transition-all"
+              />
+            </div>
+            <select
+              class="md:w-48 bg-black/30 border border-blue-500/20 rounded-xl py-3 px-4 text-white focus:border-blue-500 focus:outline-none"
+            >
+              <option>جميع الكليات</option>
+              <option>علوم الحاسوب</option>
+              <option>الهندسة</option>
+              <option>الطب</option>
+              <option>إدارة الأعمال</option>
+            </select>
+            <select
+              class="md:w-40 bg-black/30 border border-blue-500/20 rounded-xl py-3 px-4 text-white focus:border-blue-500 focus:outline-none"
+            >
+              <option>جميع الحالات</option>
+              <option>نشط</option>
+              <option>غير نشط</option>
+              <option>معلق</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- جدول المستفيدين -->
+        <div class="glass-card rounded-3xl p-6 animate-slide-up">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-bold text-white">قائمة المستفيدين</h3>
+            <div class="flex gap-2">
+              <button
+                class="px-4 py-2 bg-blue-500/10 border border-blue-500/30 rounded-xl text-blue-400 hover:bg-blue-500/20 transition-colors text-sm flex items-center gap-2"
+              >
+                <i class="fas fa-download"></i>
+                <span>تصدير</span>
+              </button>
+              <button
+                class="px-4 py-2 bg-green-500/10 border border-green-500/30 rounded-xl text-green-400 hover:bg-green-500/20 transition-colors text-sm flex items-center gap-2"
+              >
+                <i class="fas fa-plus"></i>
+                <span>إضافة</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full beneficiary-table">
+              <thead>
+                <tr class="border-b border-blue-500/20">
+                  <th class="text-right py-4 px-4 text-gray-400 font-medium">#</th>
+                  <th class="text-right py-4 px-4 text-gray-400 font-medium">الاسم</th>
+                  <th class="text-right py-4 px-4 text-gray-400 font-medium">الرقم الجامعي</th>
+                  <th class="text-right py-4 px-4 text-gray-400 font-medium">الكلية</th>
+                  <th class="text-right py-4 px-4 text-gray-400 font-medium">التخصص</th>
+                  <th class="text-right py-4 px-4 text-gray-400 font-medium">المستوى</th>
+                  <th class="text-right py-4 px-4 text-gray-400 font-medium">الحالة</th>
+                  <th class="text-right py-4 px-4 text-gray-400 font-medium">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-blue-500/10 hover:bg-blue-500/5 transition-colors">
+                  <td class="py-4 px-4 text-gray-300">١</td>
+                  <td class="py-4 px-4">
+                    <div class="flex items-center gap-2">
+                      <img
+                        src="/api/placeholder/32/32"
+                        class="w-8 h-8 rounded-full border border-blue-500"
+                      />
+                      <span class="text-white">أحمد محمد السلمي</span>
+                    </div>
+                  </td>
+                  <td class="py-4 px-4 text-gray-300">٤٤١٢٠٠٣٤٥</td>
+                  <td class="py-4 px-4 text-gray-300">علوم الحاسوب</td>
+                  <td class="py-4 px-4 text-gray-300">هندسة برمجيات</td>
+                  <td class="py-4 px-4 text-gray-300">الثالثة</td>
+                  <td class="py-4 px-4">
+                    <span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">
+                      نشط
+                    </span>
+                  </td>
+                  <td class="py-4 px-4">
+                    <div class="flex items-center gap-2">
+                      <button
+                        class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition-colors"
+                      >
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button
+                        class="w-8 h-8 rounded-lg bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500/20 transition-colors"
+                      >
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="border-b border-blue-500/10 hover:bg-blue-500/5 transition-colors">
+                  <td class="py-4 px-4 text-gray-300">٢</td>
+                  <td class="py-4 px-4">
+                    <div class="flex items-center gap-2">
+                      <img
+                        src="/api/placeholder/32/32"
+                        class="w-8 h-8 rounded-full border border-blue-500"
+                      />
+                      <span class="text-white">سارة عبدالله القحطاني</span>
+                    </div>
+                  </td>
+                  <td class="py-4 px-4 text-gray-300">٤٤١٥٠٠٦٧٨</td>
+                  <td class="py-4 px-4 text-gray-300">الهندسة</td>
+                  <td class="py-4 px-4 text-gray-300">هندسة معمارية</td>
+                  <td class="py-4 px-4 text-gray-300">الرابعة</td>
+                  <td class="py-4 px-4">
+                    <span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">
+                      نشط
+                    </span>
+                  </td>
+                  <td class="py-4 px-4">
+                    <div class="flex items-center gap-2">
+                      <button
+                        class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition-colors"
+                      >
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button
+                        class="w-8 h-8 rounded-lg bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500/20 transition-colors"
+                      >
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="border-b border-blue-500/10 hover:bg-blue-500/5 transition-colors">
+                  <td class="py-4 px-4 text-gray-300">٣</td>
+                  <td class="py-4 px-4">
+                    <div class="flex items-center gap-2">
+                      <img
+                        src="/api/placeholder/32/32"
+                        class="w-8 h-8 rounded-full border border-blue-500"
+                      />
+                      <span class="text-white">فهد ناصر الدوسري</span>
+                    </div>
+                  </td>
+                  <td class="py-4 px-4 text-gray-300">٤٣٩٨٠٠١٢٣</td>
+                  <td class="py-4 px-4 text-gray-300">إدارة الأعمال</td>
+                  <td class="py-4 px-4 text-gray-300">تسويق</td>
+                  <td class="py-4 px-4 text-gray-300">الثانية</td>
+                  <td class="py-4 px-4">
+                    <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 text-xs rounded-full">
+                      معلق
+                    </span>
+                  </td>
+                  <td class="py-4 px-4">
+                    <div class="flex items-center gap-2">
+                      <button
+                        class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition-colors"
+                      >
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button
+                        class="w-8 h-8 rounded-lg bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500/20 transition-colors"
+                      >
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="border-b border-blue-500/10 hover:bg-blue-500/5 transition-colors">
+                  <td class="py-4 px-4 text-gray-300">٤</td>
+                  <td class="py-4 px-4">
+                    <div class="flex items-center gap-2">
+                      <img
+                        src="/api/placeholder/32/32"
+                        class="w-8 h-8 rounded-full border border-blue-500"
+                      />
+                      <span class="text-white">نورة إبراهيم الشهراني</span>
+                    </div>
+                  </td>
+                  <td class="py-4 px-4 text-gray-300">٤٤٠١٠٠٤٥٦</td>
+                  <td class="py-4 px-4 text-gray-300">الطب</td>
+                  <td class="py-4 px-4 text-gray-300">طب عام</td>
+                  <td class="py-4 px-4 text-gray-300">الخامسة</td>
+                  <td class="py-4 px-4">
+                    <span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">
+                      نشط
+                    </span>
+                  </td>
+                  <td class="py-4 px-4">
+                    <div class="flex items-center gap-2">
+                      <button
+                        class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition-colors"
+                      >
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button
+                        class="w-8 h-8 rounded-lg bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500/20 transition-colors"
+                      >
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="border-b border-blue-500/10 hover:bg-blue-500/5 transition-colors">
+                  <td class="py-4 px-4 text-gray-300">٥</td>
+                  <td class="py-4 px-4">
+                    <div class="flex items-center gap-2">
+                      <img
+                        src="/api/placeholder/32/32"
+                        class="w-8 h-8 rounded-full border border-blue-500"
+                      />
+                      <span class="text-white">محمد عبدالعزيز الحربي</span>
+                    </div>
+                  </td>
+                  <td class="py-4 px-4 text-gray-300">٤٣٧٧٠٠٨٩٠</td>
+                  <td class="py-4 px-4 text-gray-300">العلوم</td>
+                  <td class="py-4 px-4 text-gray-300">فيزياء</td>
+                  <td class="py-4 px-4 text-gray-300">السادسة</td>
+                  <td class="py-4 px-4">
+                    <span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">
+                      نشط
+                    </span>
+                  </td>
+                  <td class="py-4 px-4">
+                    <div class="flex items-center gap-2">
+                      <button
+                        class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition-colors"
+                      >
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button
+                        class="w-8 h-8 rounded-lg bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500/20 transition-colors"
+                      >
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ترقيم الصفحات -->
+          <div class="flex items-center justify-between mt-6">
+            <p class="text-sm text-gray-400">عرض ١-٥ من ١٢٤٥ مستفيد</p>
+            <div class="flex items-center gap-2">
+              <button
+                class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center hover:bg-blue-500/30 transition-colors"
+              >
+                <i class="fas fa-chevron-right"></i>
+              </button>
+              <button
+                class="w-8 h-8 rounded-lg bg-blue-500 text-white flex items-center justify-center"
+              >
+                ١
+              </button>
+              <button
+                class="w-8 h-8 rounded-lg bg-black/30 text-gray-400 flex items-center justify-center hover:bg-blue-500/20 transition-colors"
+              >
+                ٢
+              </button>
+              <button
+                class="w-8 h-8 rounded-lg bg-black/30 text-gray-400 flex items-center justify-center hover:bg-blue-500/20 transition-colors"
+              >
+                ٣
+              </button>
+              <span class="text-gray-500">...</span>
+              <button
+                class="w-8 h-8 rounded-lg bg-black/30 text-gray-400 flex items-center justify-center hover:bg-blue-500/20 transition-colors"
+              >
+                ٢٥
+              </button>
+              <button
+                class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center hover:bg-blue-500/30 transition-colors"
+              >
+                <i class="fas fa-chevron-left"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // Sidebar controls
+      const sidebar = document.getElementById('sidebar');
+      const navbar = document.getElementById('navbar');
+      const main = document.getElementById('main');
+      const overlay = document.getElementById('overlay');
+      const toggleBtn = document.getElementById('toggleSidebarBtn');
+      const closeBtn = document.getElementById('closeSidebarBtn');
+
+      let isSidebarOpen = true;
+      const sidebarWidth = 280;
+
+      function updatePositions(open) {
+        if (open) {
+          sidebar.style.transform = 'translateX(0)';
+          navbar.style.marginRight = sidebarWidth + 'px';
+          main.style.marginRight = sidebarWidth + 'px';
+          overlay.classList.add('hidden');
+        } else {
+          if (window.innerWidth >= 1024) {
+            sidebar.style.transform = 'translateX(100%)';
+            navbar.style.marginRight = '0';
+            main.style.marginRight = '0';
+          } else {
+            sidebar.style.transform = 'translateX(100%)';
+            navbar.style.marginRight = '0';
+            main.style.marginRight = '0';
+          }
+          overlay.classList.add('hidden');
+        }
+      }
+
+      function handleLargeScreen(open) {
+        if (open) {
+          sidebar.style.transform = 'translateX(0)';
+          navbar.style.marginRight = sidebarWidth + 'px';
+          main.style.marginRight = sidebarWidth + 'px';
+          overlay.classList.add('hidden');
+        } else {
+          sidebar.style.transform = 'translateX(100%)';
+          navbar.style.marginRight = '0';
+          main.style.marginRight = '0';
+          overlay.classList.add('hidden');
+        }
+      }
+
+      function handleSmallScreen(open) {
+        if (open) {
+          sidebar.style.transform = 'translateX(0)';
+          navbar.style.marginRight = '0';
+          main.style.marginRight = '0';
+          overlay.classList.remove('hidden');
+        } else {
+          sidebar.style.transform = 'translateX(100%)';
+          navbar.style.marginRight = '0';
+          main.style.marginRight = '0';
+          overlay.classList.add('hidden');
+        }
+      }
+
+      function toggleSidebar() {
+        isSidebarOpen = !isSidebarOpen;
+
+        if (window.innerWidth >= 1024) {
+          handleLargeScreen(isSidebarOpen);
+        } else {
+          handleSmallScreen(isSidebarOpen);
+        }
+      }
+
+      function openSidebar() {
+        isSidebarOpen = true;
+        if (window.innerWidth >= 1024) {
+          handleLargeScreen(true);
+        } else {
+          handleSmallScreen(true);
+        }
+      }
+
+      function closeSidebar() {
+        isSidebarOpen = false;
+        if (window.innerWidth >= 1024) {
+          handleLargeScreen(false);
+        } else {
+          handleSmallScreen(false);
+        }
+      }
+
+      window.addEventListener('load', function () {
+        if (window.innerWidth >= 1024) {
+          openSidebar();
+        } else {
+          closeSidebar();
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 1024) {
+          if (!isSidebarOpen) {
+            openSidebar();
+          } else {
+            handleLargeScreen(true);
+          }
+        } else {
+          closeSidebar();
+        }
+      });
+
+      toggleBtn.addEventListener('click', toggleSidebar);
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeSidebar);
+      }
+
+      overlay.addEventListener('click', closeSidebar);
+    </script>
+  </body>
+</html>

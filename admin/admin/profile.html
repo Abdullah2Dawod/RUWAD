@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رواد - الملف الشخصي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                200: '#bfdbfe',
+                300: '#93c5fd',
+                400: '#60a5fa',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                800: '#1e40af',
+                900: '#1e3a8a'
+              }
+            },
+            animation: {
+              float: 'float 8s ease-in-out infinite',
+              'pulse-soft': 'pulse-soft 3s ease-in-out infinite',
+              'slide-up': 'slide-up 0.5s ease-out',
+              glow: 'glow 2s ease-in-out infinite'
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-15px)' }
+              },
+              'pulse-soft': {
+                '0%, 100%': { opacity: 0.5 },
+                '50%': { opacity: 0.8 }
+              },
+              'slide-up': {
+                '0%': { transform: 'translateY(30px)', opacity: 0 },
+                '100%': { transform: 'translateY(0)', opacity: 1 }
+              },
+              glow: {
+                '0%, 100%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.15)' },
+                '50%': { boxShadow: '0 0 40px rgba(59, 130, 246, 0.25)' }
+              }
+            }
+          }
+        }
+      };
+    </script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+      * {
+        font-family: 'Cairo', sans-serif;
+      }
+
+      body {
+        background: linear-gradient(145deg, #0b1a2e 0%, #132b44 50%, #0b1a2e 100%);
+        background-attachment: fixed;
+        position: relative;
+      }
+
+      .bg-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.2;
+        animation: float 20s infinite;
+      }
+
+      .orb-1 {
+        width: 600px;
+        height: 600px;
+        background: linear-gradient(145deg, #3b82f6, #2563eb);
+        top: -200px;
+        right: -100px;
+      }
+
+      .orb-2 {
+        width: 500px;
+        height: 500px;
+        background: linear-gradient(145deg, #60a5fa, #3b82f6);
+        bottom: -200px;
+        left: -150px;
+        animation-delay: -5s;
+        opacity: 0.15;
+      }
+
+      .glass-card {
+        background: rgba(11, 26, 46, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      .glass-nav {
+        background: rgba(11, 26, 46, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      .btn-primary {
+        position: relative;
+        background: linear-gradient(145deg, #3b82f6, #2563eb);
+        border: none;
+        overflow: hidden;
+        transition: all 0.3s;
+        box-shadow: 0 10px 20px -8px rgba(59, 130, 246, 0.4);
+      }
+
+      .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s;
+      }
+
+      .btn-primary:hover::before {
+        left: 100%;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 30px -8px #3b82f6;
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1.5px solid rgba(59, 130, 246, 0.5);
+        transition: all 0.3s;
+      }
+
+      .btn-outline:hover {
+        border-color: #3b82f6;
+        background: rgba(59, 130, 246, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .nav-link {
+        position: relative;
+        color: #9ca3af;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        right: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #3b82f6, #60a5fa);
+        transition: width 0.3s;
+      }
+
+      .nav-link:hover {
+        color: #3b82f6;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .nav-link.active {
+        color: #3b82f6;
+      }
+
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      .dots-pattern {
+        background-image: radial-gradient(#3b82f6 1px, transparent 1px);
+        background-size: 30px 30px;
+        opacity: 0.1;
+      }
+
+      .stat-card {
+        background: rgba(11, 26, 46, 0.6);
+        border: 1px solid rgba(59, 130, 246, 0.15);
+        transition: all 0.3s;
+      }
+
+      .stat-card:hover {
+        border-color: rgba(59, 130, 246, 0.4);
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.2);
+      }
+
+      .skill-badge {
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        color: #93c5fd;
+        transition: all 0.3s;
+      }
+
+      .skill-badge:hover {
+        background: rgba(59, 130, 246, 0.2);
+        border-color: #3b82f6;
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .profile-header {
+        background: linear-gradient(145deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.05));
+        border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen antialiased relative overflow-x-hidden">
+    <!-- خلفية متحركة -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="absolute inset-0 dots-pattern"></div>
+    </div>
+
+    <!-- نافبار -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 px-4 md:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between h-20">
+          <!-- اللوجو والاسم -->
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-500 flex items-center justify-center"
+            >
+              <i class="fas fa-crown text-white text-lg"></i>
+            </div>
+            <div>
+              <span class="text-white font-bold text-xl">رواد</span>
+              <span class="text-blue-400 text-xs block -mt-1">جامعة نجران</span>
+            </div>
+          </div>
+
+          <!-- القوائم الثلاث الرئيسية -->
+          <div class="hidden md:flex items-center gap-8">
+            <a href="#" class="nav-link text-sm font-medium">الرئيسية</a>
+            <a href="#" class="nav-link text-sm font-medium">أنشطتي</a>
+            <a href="#" class="nav-link text-sm font-medium">الشهادات</a>
+          </div>
+
+          <!-- أيقونات التنبيه والملف الشخصي -->
+          <div class="flex items-center gap-4">
+            <button class="relative text-gray-300 hover:text-blue-400 transition-colors">
+              <i class="fas fa-bell text-xl"></i>
+              <span
+                class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center"
+              >
+                3
+              </span>
+            </button>
+            <div class="flex items-center gap-3 cursor-pointer">
+              <div class="text-left hidden sm:block">
+                <p class="text-white text-sm font-medium">بلقيس مهدي</p>
+                <p class="text-blue-400 text-xs">مستفيد</p>
+              </div>
+              <img
+                src="/api/placeholder/40/40"
+                class="w-10 h-10 rounded-full border-2 border-blue-500"
+              />
+            </div>
+          </div>
+
+          <!-- زر القائمة للجوال -->
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 text-white flex items-center justify-center"
+          >
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- القائمة المنسدلة للجوال -->
+      <div
+        id="mobile-menu"
+        class="md:hidden hidden absolute top-20 left-0 right-0 glass-card border-t border-blue-500/20 p-4"
+      >
+        <div class="flex flex-col gap-2">
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-white hover:bg-blue-600/10 transition-colors text-right"
+          >
+            الرئيسية
+          </a>
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-white hover:bg-blue-600/10 transition-colors text-right"
+          >
+            أنشطتي
+          </a>
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-white hover:bg-blue-600/10 transition-colors text-right"
+          >
+            الشهادات
+          </a>
+          <div class="border-t border-blue-500/20 my-2"></div>
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-blue-400 bg-blue-600/10 transition-colors text-right"
+          >
+            الملف الشخصي
+          </a>
+          <a
+            href="#"
+            class="px-4 py-3 rounded-xl text-red-400 hover:bg-red-600/10 transition-colors text-right"
+          >
+            تسجيل الخروج
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="relative pt-28 pb-20 px-4 md:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <!-- عنوان الصفحة مع breadcrumb -->
+        <div class="mb-6 animate-slide-up">
+          <div class="flex items-center gap-2 text-sm text-gray-400 mb-2">
+            <a href="#" class="hover:text-blue-400">الرئيسية</a>
+            <i class="fas fa-chevron-left text-xs"></i>
+            <span class="text-blue-400">الملف الشخصي</span>
+          </div>
+        </div>
+
+        <!-- بطاقة الملف الشخصي الرئيسية -->
+        <div class="glass-card rounded-3xl overflow-hidden mb-6 animate-slide-up">
+          <!-- خلفية الهيدر -->
+          <div class="profile-header h-32 relative">
+            <div class="absolute inset-0 bg-gradient-to-l from-blue-600/20 to-blue-400/10"></div>
+            <div class="absolute -bottom-16 right-8">
+              <img
+                src="/api/placeholder/120/120"
+                class="w-32 h-32 rounded-2xl border-4 border-blue-500 shadow-xl"
+              />
+            </div>
+          </div>
+
+          <!-- محتوى البطاقة -->
+          <div class="p-6 pt-20">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <h1 class="text-3xl font-bold text-white mb-2">بلقيس مهدي اليامي</h1>
+                <div class="flex flex-wrap items-center gap-4 text-sm">
+                  <span class="text-gray-400 flex items-center gap-1">
+                    <i class="fas fa-id-card text-blue-400"></i>
+                    ID: 441200345
+                  </span>
+                  <span class="text-gray-400 flex items-center gap-1">
+                    <i class="fas fa-graduation-cap text-blue-400"></i>
+                    كلية علوم الحاسب ونظم المعلومات
+                  </span>
+                  <span
+                    class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs border border-blue-500/30"
+                  >
+                    السنة الثالثة
+                  </span>
+                </div>
+              </div>
+              <button
+                class="btn-outline px-6 py-3 rounded-xl text-white font-medium flex items-center gap-2 self-start"
+              >
+                <i class="fas fa-edit"></i>
+                <span>تعديل الملف الشخصي</span>
+              </button>
+            </div>
+
+            <!-- إحصائيات سريعة -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+              <div class="stat-card rounded-xl p-4 text-center">
+                <div class="text-2xl font-bold text-blue-400">45</div>
+                <div class="text-xs text-gray-400">إجمالي الساعات</div>
+              </div>
+              <div class="stat-card rounded-xl p-4 text-center">
+                <div class="text-2xl font-bold text-green-400">4</div>
+                <div class="text-xs text-gray-400">الشهادات</div>
+              </div>
+              <div class="stat-card rounded-xl p-4 text-center">
+                <div class="text-2xl font-bold text-purple-400">12</div>
+                <div class="text-xs text-gray-400">الأنشطة</div>
+              </div>
+              <div class="stat-card rounded-xl p-4 text-center">
+                <div class="text-2xl font-bold text-orange-400">8</div>
+                <div class="text-xs text-gray-400">المحفوظة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- شبكة المعلومات (صف مزدوج) -->
+        <div class="grid lg:grid-cols-3 gap-6">
+          <!-- العمود الأيمن: معلومات الاتصال + الإنجازات -->
+          <div class="lg:col-span-1 space-y-6">
+            <!-- بطاقة معلومات الاتصال -->
+            <div class="glass-card rounded-3xl p-6 animate-slide-up">
+              <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <i class="fas fa-address-card text-blue-400"></i>
+                معلومات الاتصال
+              </h3>
+
+              <div class="space-y-4">
+                <!-- البريد الإلكتروني -->
+                <div class="flex items-start gap-3 group">
+                  <div
+                    class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center group-hover:bg-blue-500/30 transition-colors"
+                  >
+                    <i class="fas fa-envelope text-blue-400 text-sm"></i>
+                  </div>
+                  <div class="flex-1">
+                    <p class="text-xs text-gray-400 mb-1">البريد الإلكتروني</p>
+                    <p class="text-white text-sm break-all">Balqis@student.nu.edu.sa</p>
+                  </div>
+                </div>
+
+                <!-- رقم الهاتف -->
+                <div class="flex items-start gap-3 group">
+                  <div
+                    class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center group-hover:bg-green-500/30 transition-colors"
+                  >
+                    <i class="fas fa-phone-alt text-green-400 text-sm"></i>
+                  </div>
+                  <div class="flex-1">
+                    <p class="text-xs text-gray-400 mb-1">رقم الهاتف</p>
+                    <p class="text-white text-sm">+966 50 123 4567</p>
+                  </div>
+                </div>
+
+                <!-- الموقع -->
+                <div class="flex items-start gap-3 group">
+                  <div
+                    class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center group-hover:bg-purple-500/30 transition-colors"
+                  >
+                    <i class="fas fa-map-marker-alt text-purple-400 text-sm"></i>
+                  </div>
+                  <div class="flex-1">
+                    <p class="text-xs text-gray-400 mb-1">الموقع</p>
+                    <p class="text-white text-sm">Najran, Saudi Arabia</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- بطاقة الإنجازات الأخيرة -->
+            <div class="glass-card rounded-3xl p-6 animate-slide-up">
+              <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <i class="fas fa-trophy text-yellow-400"></i>
+                الإنجازات الأخيرة
+              </h3>
+
+              <div class="space-y-3">
+                <div
+                  class="flex items-center gap-3 p-3 bg-black/30 rounded-xl hover:bg-blue-500/5 transition-colors"
+                >
+                  <div
+                    class="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center"
+                  >
+                    <i class="fas fa-medal text-yellow-400"></i>
+                  </div>
+                  <div>
+                    <p class="text-white font-medium">المتطوع المتميز للشهر</p>
+                    <p class="text-xs text-gray-400">فبراير 2026</p>
+                  </div>
+                </div>
+
+                <div
+                  class="flex items-center gap-3 p-3 bg-black/30 rounded-xl hover:bg-blue-500/5 transition-colors"
+                >
+                  <div
+                    class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center"
+                  >
+                    <i class="fas fa-robot text-blue-400"></i>
+                  </div>
+                  <div>
+                    <p class="text-white font-medium">إتمام ورشة الذكاء الاصطناعي</p>
+                    <p class="text-xs text-gray-400">يناير 2026</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- العمود الأيسر: معلومات إضافية + المهارات -->
+          <div class="lg:col-span-2 space-y-6">
+            <!-- بطاقة المعلومات الأكاديمية -->
+            <div class="glass-card rounded-3xl p-6 animate-slide-up">
+              <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <i class="fas fa-university text-blue-400"></i>
+                المعلومات الأكاديمية
+              </h3>
+
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">الكلية</p>
+                  <p class="text-white">كلية علوم الحاسب ونظم المعلومات</p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">التخصص</p>
+                  <p class="text-white">هندسة برمجيات</p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">المستوى الدراسي</p>
+                  <p class="text-white">السنة الثالثة</p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">المعدل التراكمي</p>
+                  <p class="text-white font-bold text-blue-400">4.85 / 5.0</p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">الحالة الأكاديمية</p>
+                  <p class="text-green-400">نشط</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- بطاقة المهارات والشارات -->
+            <div class="glass-card rounded-3xl p-6 animate-slide-up">
+              <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <i class="fas fa-code text-blue-400"></i>
+                المهارات والشارات
+              </h3>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="skill-badge px-4 py-2 rounded-full text-sm flex items-center gap-1">
+                  <i class="fas fa-crown text-xs"></i>
+                  القيادة
+                </span>
+                <span class="skill-badge px-4 py-2 rounded-full text-sm flex items-center gap-1">
+                  <i class="fas fa-users text-xs"></i>
+                  العمل الجماعي
+                </span>
+                <span class="skill-badge px-4 py-2 rounded-full text-sm flex items-center gap-1">
+                  <i class="fas fa-comments text-xs"></i>
+                  التواصل
+                </span>
+                <span class="skill-badge px-4 py-2 rounded-full text-sm flex items-center gap-1">
+                  <i class="fas fa-robot text-xs"></i>
+                  أخلاقيات الذكاء الاصطناعي
+                </span>
+                <span class="skill-badge px-4 py-2 rounded-full text-sm flex items-center gap-1">
+                  <i class="fas fa-globe text-xs"></i>
+                  تطوير الويب
+                </span>
+                <span class="skill-badge px-4 py-2 rounded-full text-sm flex items-center gap-1">
+                  <i class="fas fa-heart text-xs"></i>
+                  خدمة المجتمع
+                </span>
+                <span class="skill-badge px-4 py-2 rounded-full text-sm flex items-center gap-1">
+                  <i class="fas fa-chart-line text-xs"></i>
+                  تحليل البيانات
+                </span>
+                <span class="skill-badge px-4 py-2 rounded-full text-sm flex items-center gap-1">
+                  <i class="fas fa-project-diagram text-xs"></i>
+                  إدارة المشاريع
+                </span>
+              </div>
+            </div>
+
+            <!-- الأنشطة الأخيرة -->
+            <div class="glass-card rounded-3xl p-6 animate-slide-up">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                  <i class="fas fa-calendar-alt text-blue-400"></i>
+                  الأنشطة الأخيرة
+                </h3>
+                <a href="#" class="text-blue-400 hover:text-blue-300 text-sm">عرض الكل</a>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex items-center justify-between p-3 bg-black/30 rounded-xl">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-8 h-8 rounded-lg bg-orange-500/20 flex items-center justify-center"
+                    >
+                      <i class="fas fa-running text-orange-400 text-sm"></i>
+                    </div>
+                    <div>
+                      <p class="text-white text-sm">تحدي اللياقة البدنية</p>
+                      <p class="text-xs text-gray-400">٢٥ مارس ٢٠٢٦</p>
+                    </div>
+                  </div>
+                  <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded-full">
+                    قادم
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between p-3 bg-black/30 rounded-xl">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center"
+                    >
+                      <i class="fas fa-leaf text-green-400 text-sm"></i>
+                    </div>
+                    <div>
+                      <p class="text-white text-sm">حملة تنظيف الحرم</p>
+                      <p class="text-xs text-gray-400">٢٠ مارس ٢٠٢٦</p>
+                    </div>
+                  </div>
+                  <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded-full">
+                    تم الحضور
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- قسم تسجيل الخروج -->
+        <div class="mt-8 text-center animate-slide-up">
+          <button
+            class="px-6 py-3 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 hover:bg-red-500/20 transition-colors inline-flex items-center gap-2"
+          >
+            <i class="fas fa-sign-out-alt"></i>
+            <span>تسجيل الخروج من رواد</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- فوتر بسيط -->
+    <footer class="relative pt-12 pb-6 px-4 md:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto relative">
+        <div class="text-center">
+          <p class="text-gray-500 text-xs">© 2026 جامعة نجران - منصة رواد. جميع الحقوق محفوظة.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // قائمة الجوال
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('#mobile-menu a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عبدالله داود | Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        syne: ['Syne', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'monospace'],
+        cairo: ['Cairo', 'sans-serif'],
+      },
+      colors: {
+        bg: '#080808',
+        surface: '#0f0f0f',
+        card: '#141414',
+        border: '#1e1e1e',
+        accent: '#00e5ff',
+        accent2: '#7c3aed',
+        accent3: '#f59e0b',
+        muted: '#555',
+        text: '#e8e8e8',
+        dim: '#888',
+      },
+      animation: {
+        'float': 'float 6s ease-in-out infinite',
+        'pulse-slow': 'pulse 4s ease-in-out infinite',
+        'slide-up': 'slideUp 0.8s ease forwards',
+        'fade-in': 'fadeIn 1s ease forwards',
+        'spin-slow': 'spin 20s linear infinite',
+        'blink': 'blink 1s step-end infinite',
+        'glow': 'glow 2s ease-in-out infinite alternate',
+      },
+      keyframes: {
+        float: { '0%,100%': {transform:'translateY(0)'}, '50%': {transform:'translateY(-20px)'} },
+        slideUp: { from: {opacity:'0', transform:'translateY(40px)'}, to: {opacity:'1', transform:'translateY(0)'} },
+        fadeIn: { from: {opacity:'0'}, to: {opacity:'1'} },
+        blink: { '0%,100%': {opacity:'1'}, '50%': {opacity:'0'} },
+        glow: { from: {textShadow:'0 0 10px #00e5ff44'}, to: {textShadow:'0 0 30px #00e5ff, 0 0 60px #00e5ff66'} },
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --bg: #080808;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: #e8e8e8; font-family: 'Cairo', sans-serif; overflow-x:hidden; cursor: none; }
+
+  /* Custom cursor */
+  .cursor { position:fixed; width:12px; height:12px; background:var(--accent); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:transform 0.1s; mix-blend-mode:difference; }
+  .cursor-ring { position:fixed; width:40px; height:40px; border:1px solid var(--accent); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:all 0.15s ease; opacity:0.5; }
+  .cursor-ring.hover { transform:translate(-50%,-50%) scale(1.8); opacity:0.2; border-color:white; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width:3px; }
+  ::-webkit-scrollbar-track { background:#080808; }
+  ::-webkit-scrollbar-thumb { background:var(--accent); border-radius:2px; }
+
+  /* Noise overlay */
+  body::before {
+    content:''; position:fixed; top:0; left:0; width:100%; height:100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:9990; opacity:0.4;
+  }
+
+  /* Grid background */
+  .grid-bg {
+    background-image: linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Glow effects */
+  .glow-accent { box-shadow: 0 0 30px rgba(0,229,255,0.15), 0 0 60px rgba(0,229,255,0.05); }
+  .glow-text { text-shadow: 0 0 20px rgba(0,229,255,0.5); }
+  .glow-border { border-color: var(--accent); box-shadow: 0 0 20px rgba(0,229,255,0.1), inset 0 0 20px rgba(0,229,255,0.02); }
+
+  /* Gradient text */
+  .gradient-text { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .gradient-text-warm { background: linear-gradient(135deg, var(--accent3), #ef4444); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+  /* Nav */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:20px 40px; display:flex; justify-content:space-between; align-items:center; backdrop-filter:blur(20px); border-bottom:1px solid rgba(255,255,255,0.03); transition:all 0.3s; }
+  nav.scrolled { background:rgba(8,8,8,0.95); border-bottom-color:rgba(0,229,255,0.1); }
+  .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.4rem; letter-spacing:-1px; }
+  .nav-logo span { color:var(--accent); }
+  .nav-links { display:flex; gap:32px; list-style:none; }
+  .nav-links a { color:#888; font-size:0.85rem; text-decoration:none; letter-spacing:1px; text-transform:uppercase; font-family:'IBM Plex Mono', monospace; transition:color 0.3s; position:relative; }
+  .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--accent); transform:scaleX(0); transition:transform 0.3s; }
+  .nav-links a:hover { color:var(--accent); }
+  .nav-links a:hover::after { transform:scaleX(1); }
+
+  /* Hero */
+  .hero { min-height:100vh; display:flex; align-items:center; padding:0 80px; position:relative; overflow:hidden; }
+  .hero-content { position:relative; z-index:2; max-width:800px; }
+  .hero-tag { font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:var(--accent); letter-spacing:3px; margin-bottom:20px; opacity:0; animation:slideUp 0.8s 0.2s ease forwards; display:flex; align-items:center; gap:10px; }
+  .hero-tag::before { content:''; display:inline-block; width:30px; height:1px; background:var(--accent); }
+  .hero-name { font-family:'Syne',sans-serif; font-size:clamp(3rem,8vw,7rem); font-weight:800; line-height:0.9; letter-spacing:-3px; opacity:0; animation:slideUp 0.8s 0.4s ease forwards; }
+  .hero-name .line2 { display:block; color:transparent; -webkit-text-stroke:1px rgba(0,229,255,0.4); }
+  .hero-desc { font-size:1.1rem; color:#666; line-height:1.8; margin-top:30px; max-width:500px; opacity:0; animation:slideUp 0.8s 0.6s ease forwards; }
+  .hero-cta { display:flex; gap:16px; margin-top:48px; opacity:0; animation:slideUp 0.8s 0.8s ease forwards; }
+  .btn-primary { background:var(--accent); color:#080808; padding:14px 32px; font-weight:700; font-family:'Cairo',sans-serif; font-size:0.9rem; border:none; cursor:pointer; position:relative; overflow:hidden; clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); transition:all 0.3s; text-decoration:none; display:inline-block; }
+  .btn-primary:hover { background:#fff; box-shadow:0 0 30px rgba(0,229,255,0.4); }
+  .btn-outline { border:1px solid #333; color:#888; padding:14px 32px; font-family:'Cairo',sans-serif; font-size:0.9rem; cursor:pointer; transition:all 0.3s; text-decoration:none; display:inline-block; clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+  .btn-outline:hover { border-color:var(--accent); color:var(--accent); box-shadow:0 0 20px rgba(0,229,255,0.1); }
+
+  /* Hero orb */
+  .hero-orb { position:absolute; right:-100px; top:50%; transform:translateY(-50%); width:600px; height:600px; border-radius:50%; background:radial-gradient(circle, rgba(0,229,255,0.06) 0%, rgba(124,58,237,0.04) 40%, transparent 70%); animation:float 8s ease-in-out infinite; pointer-events:none; }
+  .hero-orb::after { content:''; position:absolute; inset:40px; border-radius:50%; border:1px solid rgba(0,229,255,0.08); animation:spin 30s linear infinite; }
+
+  /* Stats bar */
+  .stats-bar { display:flex; gap:0; border-top:1px solid #1a1a1a; border-bottom:1px solid #1a1a1a; }
+  .stat-item { flex:1; padding:30px 40px; border-right:1px solid #1a1a1a; position:relative; overflow:hidden; }
+  .stat-item:last-child { border-right:none; }
+  .stat-item::before { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--accent); transform:scaleX(0); transition:transform 0.4s; }
+  .stat-item:hover::before { transform:scaleX(1); }
+  .stat-num { font-family:'Syne',sans-serif; font-size:2.5rem; font-weight:800; color:var(--accent); }
+  .stat-label { color:#555; font-size:0.8rem; letter-spacing:2px; text-transform:uppercase; font-family:'IBM Plex Mono',monospace; margin-top:4px; }
+
+  /* Section */
+  .section { padding:120px 80px; }
+  .section-tag { font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--accent); letter-spacing:4px; text-transform:uppercase; margin-bottom:16px; display:flex; align-items:center; gap:12px; }
+  .section-tag::before { content:''; display:inline-block; width:20px; height:1px; background:var(--accent); }
+  .section-title { font-family:'Syne',sans-serif; font-size:clamp(2rem,5vw,4rem); font-weight:800; letter-spacing:-2px; line-height:1; margin-bottom:60px; }
+
+  /* Skills */
+  .skill-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:1px; background:#1a1a1a; border:1px solid #1a1a1a; }
+  .skill-card { background:#0f0f0f; padding:32px; position:relative; overflow:hidden; transition:all 0.4s; }
+  .skill-card:hover { background:#111; }
+  .skill-card:hover .skill-bar-fill { box-shadow:0 0 10px var(--accent); }
+  .skill-icon { font-size:1.8rem; margin-bottom:16px; }
+  .skill-name { font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem; margin-bottom:8px; }
+  .skill-cat { font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:#555; letter-spacing:2px; text-transform:uppercase; margin-bottom:20px; }
+  .skill-bar { height:2px; background:#1e1e1e; border-radius:0; overflow:hidden; }
+  .skill-bar-fill { height:100%; background:linear-gradient(90deg, var(--accent), var(--accent2)); transform:scaleX(0); transform-origin:left; transition:transform 1.5s cubic-bezier(0.16,1,0.3,1); border-radius:0; }
+  .skill-pct { font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:var(--accent); margin-top:8px; }
+
+  /* Projects */
+  .projects-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(360px,1fr)); gap:1px; background:#151515; border:1px solid #151515; }
+  .project-card { background:#0a0a0a; position:relative; overflow:hidden; group; transition:all 0.5s; }
+  .project-card:hover { background:#0e0e0e; }
+  .project-img { width:100%; height:220px; object-fit:cover; filter:grayscale(60%) brightness(0.6); transition:all 0.5s; }
+  .project-card:hover .project-img { filter:grayscale(0%) brightness(0.8); transform:scale(1.03); }
+  .project-info { padding:28px; }
+  .project-num { font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:#333; letter-spacing:3px; margin-bottom:12px; }
+  .project-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1.15rem; line-height:1.3; margin-bottom:12px; transition:color 0.3s; }
+  .project-card:hover .project-title { color:var(--accent); }
+  .project-desc { color:#555; font-size:0.85rem; line-height:1.7; margin-bottom:20px; }
+  .project-tags { display:flex; flex-wrap:wrap; gap:8px; }
+  .project-tag { font-family:'IBM Plex Mono',monospace; font-size:0.65rem; color:var(--accent); border:1px solid rgba(0,229,255,0.2); padding:4px 10px; letter-spacing:1px; }
+  .project-link { position:absolute; top:16px; left:16px; width:36px; height:36px; background:rgba(0,229,255,0.1); border:1px solid rgba(0,229,255,0.2); display:flex; align-items:center; justify-content:center; opacity:0; transform:translateY(-8px); transition:all 0.3s; text-decoration:none; }
+  .project-card:hover .project-link { opacity:1; transform:translateY(0); }
+
+  /* About */
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .about-visual { position:relative; }
+  .about-avatar { width:100%; aspect-ratio:1; background:#0f0f0f; border:1px solid #1e1e1e; display:flex; align-items:center; justify-content:center; font-size:8rem; position:relative; overflow:hidden; }
+  .about-avatar::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg, rgba(0,229,255,0.05), rgba(124,58,237,0.05)); }
+  .about-avatar-letter { font-family:'Syne',sans-serif; font-weight:800; font-size:10rem; color:transparent; -webkit-text-stroke:1px rgba(0,229,255,0.2); position:relative; z-index:1; }
+  .about-corner { position:absolute; width:30px; height:30px; border-color:var(--accent); }
+  .about-corner.tl { top:-1px; right:-1px; border-top:2px solid; border-right:2px solid; }
+  .about-corner.br { bottom:-1px; left:-1px; border-bottom:2px solid; border-left:2px solid; }
+  .about-text p { color:#666; line-height:1.9; margin-bottom:20px; font-size:1rem; }
+  .about-text p strong { color:#e8e8e8; }
+  .detail-item { display:flex; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid #141414; }
+  .detail-label { font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:#444; letter-spacing:2px; text-transform:uppercase; width:110px; flex-shrink:0; }
+  .detail-val { color:#aaa; font-size:0.9rem; }
+
+  /* Contact */
+  .contact-wrap { display:grid; grid-template-columns:1fr 1fr; gap:80px; }
+  .contact-info { display:flex; flex-direction:column; gap:24px; }
+  .contact-link { display:flex; align-items:center; gap:20px; padding:24px; border:1px solid #1a1a1a; background:#0f0f0f; text-decoration:none; transition:all 0.3s; position:relative; overflow:hidden; }
+  .contact-link::before { content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--accent); transform:scaleY(0); transition:transform 0.3s; }
+  .contact-link:hover { border-color:rgba(0,229,255,0.2); background:#111; }
+  .contact-link:hover::before { transform:scaleY(1); }
+  .contact-icon { width:44px; height:44px; border:1px solid #222; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+  .contact-text .label { font-family:'IBM Plex Mono',monospace; font-size:0.65rem; color:#444; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
+  .contact-text .val { color:#aaa; font-size:0.95rem; transition:color 0.3s; }
+  .contact-link:hover .val { color:var(--accent); }
+  .contact-form { display:flex; flex-direction:column; gap:16px; }
+  .form-group { position:relative; }
+  .form-group input, .form-group textarea {
+    width:100%; background:#0f0f0f; border:1px solid #1e1e1e; color:#e8e8e8;
+    padding:16px 20px; font-family:'Cairo',sans-serif; font-size:0.9rem;
+    outline:none; transition:all 0.3s; resize:none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color:rgba(0,229,255,0.4); background:#111; box-shadow:0 0 20px rgba(0,229,255,0.04); }
+  .form-group label { position:absolute; top:16px; right:20px; color:#444; font-size:0.85rem; transition:all 0.3s; pointer-events:none; }
+  .form-group input:focus ~ label, .form-group input:not(:placeholder-shown) ~ label,
+  .form-group textarea:focus ~ label, .form-group textarea:not(:placeholder-shown) ~ label
+    { top:6px; font-size:0.65rem; color:var(--accent); letter-spacing:2px; text-transform:uppercase; font-family:'IBM Plex Mono',monospace; }
+  .form-group input::placeholder, .form-group textarea::placeholder { color:transparent; }
+
+  /* Terminal typing */
+  .terminal-box { background:#0a0a0a; border:1px solid #1a1a1a; padding:24px; font-family:'IBM Plex Mono',monospace; font-size:0.8rem; }
+  .terminal-header { display:flex; gap:8px; margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid #1a1a1a; }
+  .dot { width:10px; height:10px; border-radius:50%; }
+  .terminal-line { color:#444; margin-bottom:8px; }
+  .terminal-line .cmd { color:var(--accent); }
+  .terminal-line .output { color:#666; }
+  .terminal-line .success { color:#22c55e; }
+
+  /* Floating elements */
+  .float-tag { position:absolute; font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:rgba(0,229,255,0.15); letter-spacing:2px; pointer-events:none; }
+
+  /* Footer */
+  footer { padding:40px 80px; border-top:1px solid #141414; display:flex; justify-content:space-between; align-items:center; }
+  .footer-copy { font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:#333; letter-spacing:2px; }
+  .footer-back { font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:#333; letter-spacing:2px; cursor:pointer; transition:color 0.3s; }
+  .footer-back:hover { color:var(--accent); }
+
+  /* Scroll reveal */
+  .reveal { opacity:0; transform:translateY(30px); transition:all 0.8s cubic-bezier(0.16,1,0.3,1); }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-delay-1 { transition-delay:0.1s; }
+  .reveal-delay-2 { transition-delay:0.2s; }
+  .reveal-delay-3 { transition-delay:0.3s; }
+  .reveal-delay-4 { transition-delay:0.4s; }
+
+  /* Mobile */
+  @media (max-width:768px) {
+    nav { padding:16px 20px; }
+    .nav-links { display:none; }
+    .hero { padding:0 24px; }
+    .hero-name { font-size:3rem; }
+    .section { padding:80px 24px; }
+    .about-grid, .contact-wrap { grid-template-columns:1fr; gap:40px; }
+    .stats-bar { flex-direction:column; }
+    .stat-item { border-right:none; border-bottom:1px solid #1a1a1a; }
+    footer { padding:30px 24px; flex-direction:column; gap:16px; text-align:center; }
+  }
+</style>
+</head>
+<body class="grid-bg">
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Nav -->
+<nav id="navbar">
+  <div class="nav-logo">AD<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">من أنا</a></li>
+    <li><a href="#skills">المهارات</a></li>
+    <li><a href="#projects">المشاريع</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-orb"></div>
+
+  <!-- Floating code snippets -->
+  <div class="float-tag" style="top:20%;left:5%;transform:rotate(-15deg)">{ laravel }</div>
+  <div class="float-tag" style="bottom:25%;left:8%;transform:rotate(10deg)">// php artisan</div>
+  <div class="float-tag" style="top:15%;right:5%;transform:rotate(8deg)">npm run dev</div>
+
+  <div class="hero-content">
+    <div class="hero-tag">FULL-STACK WEB DEVELOPER</div>
+    <h1 class="hero-name">
+      عبدالله<br>
+      <span class="line2">داود</span>
+    </h1>
+    <p class="hero-desc">
+      مهندس أنظمة حاسوب ومطوّر مواقع ويب بخبرة تزيد عن <strong style="color:#e8e8e8">6 سنوات</strong> في بناء تطبيقات ويب احترافية متكاملة. متخصص في <span style="color:var(--accent)">PHP Laravel</span> وتقنيات الويب الحديثة.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">استعرض الأعمال</a>
+      <a href="#contact" class="btn-outline">تواصل معي</a>
+    </div>
+  </div>
+
+  <!-- Terminal corner -->
+  <div style="position:absolute; bottom:80px; left:80px; max-width:340px; display:none;" class="terminal-box lg:block" id="heroTerminal">
+    <div class="terminal-header">
+      <div class="dot" style="background:#ff5f56"></div>
+      <div class="dot" style="background:#ffbd2e"></div>
+      <div class="dot" style="background:#27c93f"></div>
+    </div>
+    <div class="terminal-line"><span class="cmd">$ </span>whoami</div>
+    <div class="terminal-line output">Abdullah Dawod — Full-Stack Dev</div>
+    <div class="terminal-line"><span class="cmd">$ </span>skills --list</div>
+    <div class="terminal-line output">Laravel, PHP, JS, MySQL...</div>
+    <div class="terminal-line"><span class="cmd">$ </span>status</div>
+    <div class="terminal-line"><span class="success">✓ Available for work</span></div>
+    <div class="terminal-line"><span class="cmd">$ </span><span id="typing-cursor" style="border-right:2px solid var(--accent); animation:blink 1s step-end infinite">&nbsp;</span></div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-bar reveal">
+  <div class="stat-item">
+    <div class="stat-num" data-count="6">0</div>
+    <div class="stat-label">سنوات خبرة</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-count="10">0</div>
+    <div class="stat-label">مشروع منجز</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-count="5">0</div>
+    <div class="stat-label">تقييم النجوم</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-count="100">0</div>
+    <div class="stat-label">% إتمام المشاريع</div>
+  </div>
+</div>
+
+<!-- About -->
+<section class="section" id="about">
+  <div class="section-tag reveal">ABOUT ME</div>
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-avatar">
+        <div class="about-avatar-letter">A</div>
+        <div class="about-corner tl"></div>
+        <div class="about-corner br"></div>
+      </div>
+      <!-- Terminal -->
+      <div class="terminal-box" style="margin-top:1px">
+        <div class="terminal-header">
+          <div class="dot" style="background:#ff5f56"></div>
+          <div class="dot" style="background:#ffbd2e"></div>
+          <div class="dot" style="background:#27c93f"></div>
+        </div>
+        <div class="terminal-line"><span class="cmd">$ </span>whoami</div>
+        <div class="terminal-line output">Abdullah Dawod — Full-Stack Dev</div>
+        <div class="terminal-line"><span class="cmd">$ </span>location</div>
+        <div class="terminal-line output">Nablus, Palestine 🇵🇸</div>
+        <div class="terminal-line"><span class="cmd">$ </span>experience</div>
+        <div class="terminal-line output">6+ years in Web Development</div>
+        <div class="terminal-line"><span class="cmd">$ </span>status</div>
+        <div class="terminal-line"><span class="success">✓ Available for freelance</span></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <h2 class="section-title reveal">من<br><span class="gradient-text">أنا؟</span></h2>
+      <p class="reveal reveal-delay-1">
+        مرحبًا، أنا <strong>عبدالله داود</strong> — مهندس أنظمة حاسوب ومطوّر ويب متكامل من نابلس، فلسطين. أؤمن أن البرمجة ليست مجرد كود، بل <strong>حلول عملية</strong> تخدم أهداف العميل.
+      </p>
+      <p class="reveal reveal-delay-2">
+        عملتُ مع شركات محلية متعددة وشاركت في معسكر تدريبي مكثف لمدة <strong>8 أشهر</strong> في جمعية نوى الثقافية، مما منحني خبرة حقيقية في بناء أنظمة قابلة للتوسع وتسليم مشاريع عالية الجودة.
+      </p>
+      <div style="margin-top:32px;" class="reveal reveal-delay-3">
+        <div class="detail-item">
+          <span class="detail-label">التخصص</span>
+          <span class="detail-val">Full-Stack Web Development</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">الموقع</span>
+          <span class="detail-val">نابلس، فلسطين 🇵🇸</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">الخبرة</span>
+          <span class="detail-val">+6 سنوات</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">التوافر</span>
+          <span class="detail-val" style="color:#22c55e">متاح للعمل الحر ✓</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">التقييم</span>
+          <span class="detail-val">⭐⭐⭐⭐⭐ 5.0 / 5.0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="section" id="skills" style="padding-top:0">
+  <div class="section-tag reveal">SKILLS & EXPERTISE</div>
+  <h2 class="section-title reveal">المهارات<br><span class="gradient-text">التقنية</span></h2>
+
+  <div class="skill-grid reveal">
+    <!-- Frontend -->
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">HTML5 / CSS3</div>
+      <div class="skill-cat">FRONT-END</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:95%" data-width="95"></div></div>
+      <div class="skill-pct">95%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Tailwind CSS</div>
+      <div class="skill-cat">FRONT-END</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:90%" data-width="90"></div></div>
+      <div class="skill-pct">90%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🅱️</div>
+      <div class="skill-name">Bootstrap 5</div>
+      <div class="skill-cat">FRONT-END</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:95%" data-width="95"></div></div>
+      <div class="skill-pct">95%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🟡</div>
+      <div class="skill-name">JavaScript / jQuery</div>
+      <div class="skill-cat">FRONT-END</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:85%" data-width="85"></div></div>
+      <div class="skill-pct">85%</div>
+    </div>
+    <!-- Backend -->
+    <div class="skill-card">
+      <div class="skill-icon">🐘</div>
+      <div class="skill-name">PHP</div>
+      <div class="skill-cat">BACK-END</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:90%" data-width="90"></div></div>
+      <div class="skill-pct">90%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔴</div>
+      <div class="skill-name">Laravel Framework</div>
+      <div class="skill-cat">BACK-END</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:92%" data-width="92"></div></div>
+      <div class="skill-pct">92%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">MySQL / SQL Server</div>
+      <div class="skill-cat">DATABASE</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:88%" data-width="88"></div></div>
+      <div class="skill-pct">88%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔗</div>
+      <div class="skill-name">RESTful APIs / MVC</div>
+      <div class="skill-cat">ARCHITECTURE</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:90%" data-width="90"></div></div>
+      <div class="skill-pct">90%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🐙</div>
+      <div class="skill-name">Git / GitHub</div>
+      <div class="skill-cat">VERSION CONTROL</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:85%" data-width="85"></div></div>
+      <div class="skill-pct">85%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📐</div>
+      <div class="skill-name">UI/UX Design</div>
+      <div class="skill-cat">DESIGN</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:80%" data-width="80"></div></div>
+      <div class="skill-pct">80%</div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="section" id="projects" style="padding-top:0">
+  <div class="section-tag reveal">PORTFOLIO</div>
+  <h2 class="section-title reveal">أبرز<br><span class="gradient-text">المشاريع</span></h2>
+
+  <div class="projects-grid reveal">
+
+    <div class="project-card">
+      <div style="overflow:hidden">
+        <img src="https://ms.hsoubcdn.com/uploads/thumbnails/1503222/69b714324fb57/HailuoImageTransform-screenshot-into-a-fu489669727361085449.jpg?s=medium" alt="Furnishop" class="project-img">
+      </div>
+      <div class="project-info">
+        <div class="project-num">01 / FURNISHOP</div>
+        <div class="project-title">Furnishop — متجر أثاث إلكتروني</div>
+        <div class="project-desc">نظام متجر إلكتروني متكامل لبيع الأثاث عبر الإنترنت مع لوحة تحكم احترافية وتجربة مستخدم متميزة.</div>
+        <div class="project-tags">
+          <span class="project-tag">Laravel 12</span>
+          <span class="project-tag">PHP</span>
+          <span class="project-tag">MySQL</span>
+          <span class="project-tag">Bootstrap</span>
+        </div>
+      </div>
+      <a href="https://mostaql.com/portfolio/1734483" target="_blank" class="project-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div style="overflow:hidden">
+        <img src="https://ms.hsoubcdn.com/uploads/thumbnails/1503222/69b6c813ca443/برمجة-وتطوير-موقع-إلكتروني-بإستخدام-إطار-العمل-Laravel-مع-استخدام-تقنية-التحقق-OTP1v1.png?s=medium" alt="موقع مسابقات" class="project-img">
+      </div>
+      <div class="project-info">
+        <div class="project-num">02 / QUIZ PLATFORM</div>
+        <div class="project-title">موقع مسابقات إلكتروني + OTP</div>
+        <div class="project-desc">منصة مسابقات إلكترونية متكاملة مع نظام تحقق OTP عبر الهاتف لضمان هوية المستخدمين.</div>
+        <div class="project-tags">
+          <span class="project-tag">Laravel</span>
+          <span class="project-tag">OTP Auth</span>
+          <span class="project-tag">JavaScript</span>
+        </div>
+      </div>
+      <a href="https://mostaql.com/portfolio/1681702" target="_blank" class="project-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div style="overflow:hidden">
+        <img src="https://ms.hsoubcdn.com/uploads/thumbnails/1503222/69b6c01c508ee/1v3v4.png?s=medium" alt="رواد" class="project-img">
+      </div>
+      <div class="project-info">
+        <div class="project-num">03 / RUWAD</div>
+        <div class="project-title">رواد — منصة الأنشطة الجامعية</div>
+        <div class="project-desc">منصة متكاملة لإدارة الأنشطة الجامعية وتنظيم الفعاليات وإدارة المستخدمين والمشاركات.</div>
+        <div class="project-tags">
+          <span class="project-tag">Laravel 12</span>
+          <span class="project-tag">Blade</span>
+          <span class="project-tag">MySQL</span>
+        </div>
+      </div>
+      <a href="https://mostaql.com/portfolio/1675590" target="_blank" class="project-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div style="overflow:hidden">
+        <img src="https://ms.hsoubcdn.com/uploads/thumbnails/1503222/69b71cedb140c/HailuoImageIntegrate-this-interface-into-489692024859992064.jpg?s=medium" alt="متجر" class="project-img">
+      </div>
+      <div class="project-info">
+        <div class="project-num">04 / E-COMMERCE</div>
+        <div class="project-title">متجر إلكتروني احترافي Full-Stack</div>
+        <div class="project-desc">متجر إلكتروني متكامل بواجهة مستخدم حديثة ولوحة تحكم شاملة لإدارة المنتجات والطلبات.</div>
+        <div class="project-tags">
+          <span class="project-tag">Laravel</span>
+          <span class="project-tag">Bootstrap</span>
+          <span class="project-tag">jQuery</span>
+          <span class="project-tag">MySQL</span>
+        </div>
+      </div>
+      <a href="https://mostaql.com/portfolio/1675362" target="_blank" class="project-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div style="overflow:hidden">
+        <img src="https://ms.hsoubcdn.com/uploads/thumbnails/1503222/69b6be9ca962e/10v1.png?s=medium" alt="منصة إخبارية" class="project-img">
+      </div>
+      <div class="project-info">
+        <div class="project-num">05 / NEWS PLATFORM</div>
+        <div class="project-title">منصة إخبارية احترافية</div>
+        <div class="project-desc">منصة إخبارية متكاملة مع نظام إدارة المحتوى والتصنيفات والبحث المتقدم وواجهة ديناميكية.</div>
+        <div class="project-tags">
+          <span class="project-tag">Laravel 12</span>
+          <span class="project-tag">PHP</span>
+          <span class="project-tag">Tailwind</span>
+        </div>
+      </div>
+      <a href="https://mostaql.com/portfolio/1673633" target="_blank" class="project-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div style="overflow:hidden">
+        <img src="https://ms.hsoubcdn.com/uploads/thumbnails/1503222/69b6f46021ba9/1eab2000a73e6d0da9415445b13fb2f7017735947726489.png?s=medium" alt="نظام طبي" class="project-img">
+      </div>
+      <div class="project-info">
+        <div class="project-num">06 / MEDICAL SYSTEM</div>
+        <div class="project-title">نظام طبي إلكتروني متكامل</div>
+        <div class="project-desc">نظام طبي احترافي لإدارة المرضى والمواعيد والأطباء مع لوحة تحكم متقدمة وتقارير شاملة.</div>
+        <div class="project-tags">
+          <span class="project-tag">Laravel</span>
+          <span class="project-tag">PHP</span>
+          <span class="project-tag">MySQL</span>
+          <span class="project-tag">Bootstrap</span>
+        </div>
+      </div>
+      <a href="https://mostaql.com/portfolio/1662344" target="_blank" class="project-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div style="overflow:hidden">
+        <img src="https://ms.hsoubcdn.com/uploads/thumbnails/1503222/69b6c7081a04e/1v1.png?s=medium" alt="منصة تعليمية" class="project-img">
+      </div>
+      <div class="project-info">
+        <div class="project-num">07 / EDU PLATFORM</div>
+        <div class="project-title">منصة اشتراك برامج تعليمية</div>
+        <div class="project-desc">منصة إلكترونية لاشتراك الطلاب في البرامج التعليمية لمدرسة خاصة مع نظام دفع وإدارة شاملة.</div>
+        <div class="project-tags">
+          <span class="project-tag">Laravel</span>
+          <span class="project-tag">PHP</span>
+          <span class="project-tag">MySQL</span>
+        </div>
+      </div>
+      <a href="https://mostaql.com/portfolio/1665760" target="_blank" class="project-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div style="overflow:hidden">
+        <img src="https://ms.hsoubcdn.com/uploads/thumbnails/1503222/69b7fc2b7d629/HailuoImageProfessional-landing-page-desi489695827915104261.jpg?s=medium" alt="Landing Page" class="project-img">
+      </div>
+      <div class="project-info">
+        <div class="project-num">08 / LANDING PAGE</div>
+        <div class="project-title">Landing Page حديثة بـ Tailwind CSS</div>
+        <div class="project-desc">صفحة هبوط احترافية وسريعة الأداء مبنية بـ Tailwind CSS مع تصميم حديث وانيميشن سلسة.</div>
+        <div class="project-tags">
+          <span class="project-tag">Tailwind CSS</span>
+          <span class="project-tag">HTML5</span>
+          <span class="project-tag">JavaScript</span>
+        </div>
+      </div>
+      <a href="https://mostaql.com/portfolio/1665881" target="_blank" class="project-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div style="overflow:hidden">
+        <img src="https://ms.hsoubcdn.com/uploads/thumbnails/1503222/69b71dc948496/HailuoImageProfessional-business-website-489693743538921477.jpg?s=medium" alt="متجر عصري" class="project-img">
+      </div>
+      <div class="project-info">
+        <div class="project-num">09 / STORE UI</div>
+        <div class="project-title">متجر إلكتروني عصري ومتجاوب</div>
+        <div class="project-desc">واجهة متجر إلكتروني عصرية وبالكامل متجاوبة مع كافة الأجهزة، مبنية بأحدث تقنيات الويب الأمامي.</div>
+        <div class="project-tags">
+          <span class="project-tag">HTML5</span>
+          <span class="project-tag">CSS3</span>
+          <span class="project-tag">Bootstrap</span>
+          <span class="project-tag">jQuery</span>
+        </div>
+      </div>
+      <a href="https://mostaql.com/portfolio/1673533" target="_blank" class="project-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div style="overflow:hidden">
+        <img src="https://ms.hsoubcdn.com/uploads/thumbnails/1503222/69b714085bdd3/HailuoImageTransform-screenshot-into-a-fu489681235507855360.jpg?s=medium" alt="موقع إخباري" class="project-img">
+      </div>
+      <div class="project-info">
+        <div class="project-num">10 / NEWS SITE</div>
+        <div class="project-title">موقع إخباري احترافي</div>
+        <div class="project-desc">موقع إخباري إلكتروني احترافي مع نظام إدارة محتوى ديناميكي وفئات متعددة وخاصية البحث.</div>
+        <div class="project-tags">
+          <span class="project-tag">Laravel</span>
+          <span class="project-tag">PHP</span>
+          <span class="project-tag">MySQL</span>
+        </div>
+      </div>
+      <a href="https://mostaql.com/portfolio/1665614" target="_blank" class="project-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact" style="padding-top:0">
+  <div class="section-tag reveal">GET IN TOUCH</div>
+  <h2 class="section-title reveal">تواصل<br><span class="gradient-text">معي</span></h2>
+
+  <div class="contact-wrap reveal">
+    <div class="contact-info">
+      <p style="color:#555; font-size:0.95rem; line-height:1.8; margin-bottom:8px;">
+        هل لديك مشروع؟ أو تريد التعاون معاً؟ تواصل معي وسأرد في أقرب وقت ممكن.
+      </p>
+      <a href="https://mostaql.com/u/AbdullahDawod24" target="_blank" class="contact-link">
+        <div class="contact-icon">🏆</div>
+        <div class="contact-text">
+          <div class="label">MOSTAQL</div>
+          <div class="val">AbdullahDawod24</div>
+        </div>
+        <svg style="margin-right:auto;color:#333" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+      <div class="contact-link" style="cursor:default">
+        <div class="contact-icon">📍</div>
+        <div class="contact-text">
+          <div class="label">LOCATION</div>
+          <div class="val">نابلس، فلسطين 🇵🇸</div>
+        </div>
+      </div>
+      <div class="contact-link" style="cursor:default">
+        <div class="contact-icon">⚡</div>
+        <div class="contact-text">
+          <div class="label">RESPONSE TIME</div>
+          <div class="val" style="color:#22c55e">أقل من 6 ساعات ✓</div>
+        </div>
+      </div>
+      <div class="contact-link" style="cursor:default">
+        <div class="contact-icon">🎯</div>
+        <div class="contact-text">
+          <div class="label">COMPLETION RATE</div>
+          <div class="val">100% إتمام المشاريع</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="contact-form">
+        <div class="form-group">
+          <input type="text" id="name" placeholder="name">
+          <label for="name">الاسم الكامل</label>
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" placeholder="email">
+          <label for="email">البريد الإلكتروني</label>
+        </div>
+        <div class="form-group">
+          <input type="text" id="subject" placeholder="subject">
+          <label for="subject">موضوع الرسالة</label>
+        </div>
+        <div class="form-group">
+          <textarea id="message" rows="5" placeholder="message"></textarea>
+          <label for="message">رسالتك</label>
+        </div>
+        <button class="btn-primary" style="width:100%;text-align:center;font-size:1rem;padding:18px" onclick="handleSend()">
+          إرسال الرسالة ←
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-copy">© 2026 عبدالله داود — ALL RIGHTS RESERVED</div>
+  <div class="footer-back" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ العودة للأعلى</div>
+</footer>
+
+<!-- Scripts -->
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .project-card, .skill-card, .contact-link').forEach(el => {
+  el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
+});
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Skill bars animate on reveal
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        const w = bar.getAttribute('data-width') || bar.style.width;
+        bar.style.transform = `scaleX(${parseFloat(w)/100})`;
+      });
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.skill-grid').forEach(el => skillObserver.observe(el));
+
+// Counter animation
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseInt(el.getAttribute('data-count'));
+        let current = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = Math.floor(current) + (target === 100 ? '' : target === 5 ? '' : '+');
+        }, 16);
+      });
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stats-bar').forEach(el => counterObserver.observe(el));
+
+// Contact send
+function handleSend() {
+  const btn = event.target;
+  btn.textContent = '✓ تم الإرسال بنجاح!';
+  btn.style.background = '#22c55e';
+  btn.style.color = '#fff';
+  setTimeout(() => {
+    btn.textContent = 'إرسال الرسالة ←';
+    btn.style.background = 'var(--accent)';
+    btn.style.color = '#080808';
+  }, 3000);
+}
+
+// Smooth anchor scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+</body>
+</html>

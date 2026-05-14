@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>جدول البيانات — منتجنا 2026</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--brand:#00d4aa;--brand-dim:rgba(0,212,170,.1);--surface:#0f1117;--card:#161b26;--card2:#1a2032;--border:#1e2535;--text:#e2e8f0;--muted:#64748b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--surface);color:var(--text);min-height:100vh}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:var(--surface)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:var(--brand)}
+.bg-grid{background-image:linear-gradient(rgba(30,37,53,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(30,37,53,.35) 1px,transparent 1px);background-size:40px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px}
+.s-input{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:9px 40px 9px 14px;color:var(--text);font-size:.85rem;font-family:'Cairo',sans-serif;outline:none;transition:all .2s;width:100%}
+.s-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,212,170,.08)}.s-input::placeholder{color:var(--muted)}
+.s-select{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:9px 14px 9px 32px;color:var(--text);font-size:.85rem;font-family:'Cairo',sans-serif;outline:none;cursor:pointer;appearance:none;transition:border-color .2s}
+.s-select:focus{border-color:var(--brand)}
+.cb{width:17px;height:17px;border-radius:5px;border:2px solid var(--border);background:transparent;cursor:pointer;appearance:none;transition:all .15s;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.cb:checked{background:var(--brand);border-color:var(--brand)}.cb:checked::after{content:'✓';color:#000;font-size:.6rem;font-weight:900}
+.cb:indeterminate{background:var(--brand);border-color:var(--brand)}.cb:indeterminate::after{content:'−';color:#000;font-size:.8rem;font-weight:900}
+.tbl-wrap{overflow-x:auto;border-radius:0 0 18px 18px}.tbl-wrap::-webkit-scrollbar{height:4px}
+table{width:100%;border-collapse:collapse;min-width:960px}
+thead tr{background:var(--card2)}
+th{padding:13px 16px;font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;border-bottom:1px solid var(--border);user-select:none}
+th.sortable{cursor:pointer;transition:color .2s}th.sortable:hover{color:var(--text)}
+th.sorted-asc .si::after{content:'↑';color:var(--brand)}th.sorted-desc .si::after{content:'↓';color:var(--brand)}th:not(.sorted-asc):not(.sorted-desc) .si::after{content:'↕';opacity:.3}
+tbody tr{border-bottom:1px solid rgba(30,37,53,.6);transition:background .15s;cursor:pointer}
+tbody tr:last-child{border-bottom:none}tbody tr:hover{background:var(--card2)}
+tbody tr.selected{background:rgba(0,212,170,.06)!important;border-right:2px solid var(--brand)}
+td{padding:13px 16px;font-size:.85rem;vertical-align:middle}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.tg{background:rgba(0,212,170,.12);color:#00d4aa}.tr{background:rgba(239,68,68,.12);color:#f87171}.tb{background:rgba(59,130,246,.12);color:#60a5fa}.to{background:rgba(249,115,22,.12);color:#fb923c}.tp{background:rgba(139,92,246,.12);color:#a78bfa}.ty{background:rgba(234,179,8,.12);color:#facc15}.tmuted{background:rgba(100,116,139,.12);color:#94a3b8}
+.av{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;color:#fff;flex-shrink:0}
+.pb{flex:1;height:5px;background:var(--border);border-radius:999px;overflow:hidden;min-width:60px}
+.pf{height:100%;border-radius:999px;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+.pi{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;flex-shrink:0}
+.ab{width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;transition:all .2s;cursor:pointer;border:none;background:transparent;color:var(--muted)}
+.ab:hover{background:var(--card2);color:var(--text);transform:scale(1.1)}
+.pg{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;border:1px solid var(--border);background:transparent;color:var(--muted)}
+.pg:hover{border-color:var(--brand);color:var(--brand)}.pg.on{background:var(--brand);border-color:var(--brand);color:#000;font-weight:800}.pg:disabled{opacity:.35;pointer-events:none}
+[data-tip]{position:relative}[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:50%;transform:translateX(50%);background:#0f1117;color:var(--text);font-size:.72rem;padding:5px 10px;border-radius:7px;white-space:nowrap;border:1px solid var(--border);opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}[data-tip]:hover::after{opacity:1}
+.dm{position:relative;display:inline-block}
+.dmenu{position:absolute;left:0;top:calc(100% + 4px);background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:6px;min-width:150px;z-index:200;opacity:0;pointer-events:none;transform:translateY(-8px);transition:all .2s;box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.dm.open .dmenu{opacity:1;pointer-events:auto;transform:translateY(0)}
+.di{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font-size:.82rem;color:var(--text);cursor:pointer;transition:background .15s}
+.di:hover{background:var(--border)}.di.danger{color:#f87171}.di.danger:hover{background:rgba(239,68,68,.1)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card2);border:1px solid var(--border);padding:12px 20px;border-radius:12px;font-size:.85rem;color:var(--text);z-index:999;transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 32px rgba(0,0,0,.5);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.page-in{animation:fadeIn .5s ease forwards}
+.row-anim{animation:rowIn .35s ease forwards;opacity:0}
+@keyframes liveP{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.7);opacity:0}}
+.lr{animation:liveP 1.5s ease infinite}
+</style>
+</head>
+<body class="bg-grid">
+<div class="page-in max-w-[1340px] mx-auto px-4 py-8 space-y-5">
+
+  <!-- ══ HEADER ══ -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#00d4aa,#3b82f6)">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      </div>
+      <div>
+        <h1 class="text-xl font-black text-white">إدارة الحملات التسويقية</h1>
+        <p class="text-xs" style="color:var(--muted)">24 حملة — عرض وإدارة متكاملة</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 flex-wrap">
+      <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(0,212,170,.1);color:var(--brand)">
+        <span class="relative flex h-2 w-2"><span class="lr absolute inline-flex h-full w-full rounded-full" style="background:var(--brand)"></span><span class="relative inline-flex rounded-full h-2 w-2" style="background:var(--brand)"></span></span>مباشر
+      </div>
+      <button onclick="exportCSV()" class="flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-xl transition" style="background:var(--card2);border:1px solid var(--border);color:var(--text)" onmouseover="this.style.borderColor='var(--brand)'" onmouseout="this.style.borderColor='var(--border)'">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>تصدير
+      </button>
+      <button onclick="showToast('✅ حملة جديدة')" class="flex items-center gap-2 text-sm font-bold px-4 py-2 rounded-xl text-black" style="background:var(--brand)">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>حملة جديدة
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ STATS ══ -->
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+    <div class="card px-4 py-3.5 flex items-center gap-3"><div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(0,212,170,.1)"><svg class="w-5 h-5" style="color:var(--brand)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div><div><div class="text-2xl font-black text-white">24</div><div class="text-xs" style="color:var(--muted)">الإجمالي</div></div></div>
+    <div class="card px-4 py-3.5 flex items-center gap-3"><div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(59,130,246,.1)"><svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></div><div><div class="text-2xl font-black text-white">12</div><div class="text-xs" style="color:var(--muted)">نشطة</div></div></div>
+    <div class="card px-4 py-3.5 flex items-center gap-3"><div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(249,115,22,.1)"><svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><div class="text-2xl font-black text-white">7</div><div class="text-xs" style="color:var(--muted)">مجدولة</div></div></div>
+    <div class="card px-4 py-3.5 flex items-center gap-3"><div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(139,92,246,.1)"><svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><div class="text-2xl font-black text-white">5</div><div class="text-xs" style="color:var(--muted)">مكتملة</div></div></div>
+  </div>
+
+  <!-- ══ TABLE CARD ══ -->
+  <div class="card overflow-hidden">
+
+    <!-- Toolbar -->
+    <div class="px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center gap-3 border-b" style="border-color:var(--border)">
+      <div style="position:relative;flex:1;max-width:300px">
+        <svg class="w-4 h-4 absolute" style="right:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="si" class="s-input" placeholder="البحث بالاسم أو المنصة..." oninput="doFilter()"/>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <div style="position:relative"><svg class="w-3.5 h-3.5 absolute" style="left:9px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg><select id="sf" class="s-select" onchange="doFilter()"><option value="">كل الحالات</option><option>نشط</option><option>مجدول</option><option>مكتمل</option><option>متوقف</option></select></div>
+        <div style="position:relative"><svg class="w-3.5 h-3.5 absolute" style="left:9px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg><select id="pf" class="s-select" onchange="doFilter()"><option value="">كل المنصات</option><option>إنستقرام</option><option>تويتر X</option><option>لينكد إن</option><option>فيسبوك</option><option>يوتيوب</option></select></div>
+        <div class="flex rounded-lg overflow-hidden" style="border:1px solid var(--border)">
+          <button id="vt" onclick="setView('t')" class="px-3 py-1.5 transition" style="background:var(--brand);color:#000" title="جدول"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18M3 6h18M3 18h18"/></svg></button>
+          <button id="vg" onclick="setView('g')" class="px-3 py-1.5 transition" style="background:transparent;color:var(--muted)" title="بطاقات"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg></button>
+        </div>
+      </div>
+      <div id="bb" class="hidden items-center gap-2" style="margin-right:auto">
+        <span id="bc" class="text-xs font-bold px-2 py-1 rounded-lg" style="background:var(--brand-dim);color:var(--brand)">0 محدد</span>
+        <button onclick="bulkDel()" class="text-xs font-semibold px-3 py-1.5 rounded-lg" style="background:rgba(239,68,68,.1);color:#f87171;border:1px solid rgba(239,68,68,.2)">حذف المحدد</button>
+        <button onclick="bulkPause()" class="text-xs font-semibold px-3 py-1.5 rounded-lg" style="background:rgba(234,179,8,.1);color:#facc15;border:1px solid rgba(234,179,8,.2)">إيقاف</button>
+      </div>
+      <div class="text-xs font-medium" id="rcl" style="color:var(--muted);margin-right:auto">عرض 1–10 من 24</div>
+    </div>
+
+    <!-- TABLE -->
+    <div id="tv" class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:44px;padding-right:20px"><input type="checkbox" id="mc" class="cb" onchange="toggleAll(this)"/></th>
+            <th class="sortable" onclick="sortBy('name',this)">اسم الحملة <span class="si mr-1"></span></th>
+            <th class="sortable" onclick="sortBy('platform',this)">المنصة <span class="si mr-1"></span></th>
+            <th class="sortable" onclick="sortBy('status',this)">الحالة <span class="si mr-1"></span></th>
+            <th class="sortable" onclick="sortBy('budget',this)">الميزانية <span class="si mr-1"></span></th>
+            <th class="sortable" onclick="sortBy('reach',this)">الوصول <span class="si mr-1"></span></th>
+            <th class="sortable" onclick="sortBy('eng',this)">التفاعل <span class="si mr-1"></span></th>
+            <th>التقدم</th>
+            <th class="sortable" onclick="sortBy('date',this)">الانتهاء <span class="si mr-1"></span></th>
+            <th>المسؤول</th>
+            <th style="width:94px">إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+
+    <!-- GRID VIEW -->
+    <div id="gv" class="hidden p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+
+    <!-- EMPTY -->
+    <div id="es" class="hidden py-16 flex flex-col items-center gap-4" style="color:var(--muted)">
+      <svg class="w-16 h-16 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <div class="text-sm font-semibold">لا توجد نتائج مطابقة</div>
+      <button onclick="clearF()" class="text-xs font-bold px-4 py-2 rounded-xl" style="background:var(--brand-dim);color:var(--brand)">مسح الفلاتر</button>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t" style="border-color:var(--border)">
+      <div class="flex items-center gap-2 text-sm" style="color:var(--muted)">
+        عرض <select class="s-select py-1 px-2 text-xs" style="width:auto" onchange="cPP(this.value)"><option>10</option><option>20</option><option>50</option></select> لكل صفحة
+      </div>
+      <div class="flex items-center gap-1.5" id="pgb"></div>
+      <div class="text-xs" id="pgi" style="color:var(--muted)">الصفحة 1 من 3</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="ti">✅</span><span id="tm">تم</span></div>
+
+<!-- MODAL -->
+<div id="md" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,.65);backdrop-filter:blur(6px)" onclick="if(event.target===this)closeMd()">
+  <div class="card p-6 w-full max-w-md" style="max-height:90vh;overflow-y:auto;animation:fadeIn .3s ease">
+    <div class="flex items-center justify-between mb-5">
+      <h2 id="mt" class="text-lg font-black text-white"></h2>
+      <button onclick="closeMd()" class="ab text-xl">×</button>
+    </div>
+    <div id="mb"></div>
+  </div>
+</div>
+
+<script>
+// ══ DATA ══
+const PLATS=['إنستقرام','تويتر X','لينكد إن','فيسبوك','يوتيوب'];
+const STATS=['نشط','نشط','نشط','نشط','مجدول','مجدول','مكتمل','متوقف'];
+const MGRS=[
+  {n:'سارة المطيري',g:'linear-gradient(135deg,#3b82f6,#8b5cf6)',i:'سم'},
+  {n:'محمد العتيبي',g:'linear-gradient(135deg,#f97316,#ec4899)',i:'مع'},
+  {n:'نورة الأحمدي',g:'linear-gradient(135deg,#00d4aa,#3b82f6)',i:'نا'},
+  {n:'خالد العمري', g:'linear-gradient(135deg,#eab308,#f97316)',i:'خع'},
+  {n:'ريم الشمري',  g:'linear-gradient(135deg,#ec4899,#8b5cf6)',i:'رش'},
+];
+const TYPES=['توعوية','ترويجية','محتوى','تفاعلية','إعلانية'];
+const PI={'إنستقرام':{bg:'#833ab4',e:'📸'},'تويتر X':{bg:'#1a1a2e',e:'𝕏'},'لينكد إن':{bg:'#0077b5',e:'in'},'فيسبوك':{bg:'#1877f2',e:'f'},'يوتيوب':{bg:'#ff0000',e:'▶'}};
+const SC={'نشط':{c:'tg',d:'#00d4aa'},'مجدول':{c:'to',d:'#f97316'},'مكتمل':{c:'tb',d:'#3b82f6'},'متوقف':{c:'tr',d:'#ef4444'}};
+const NAMES=['حملة رمضان الكريم','إطلاق منتج 3.0','توعية العلامة','ترويج الصيف','حملة الأعياد','محتوى تعليمي','نمو المتابعين','تعزيز التفاعل','العودة للمدارس','رحلتنا معك','إعلان شراكة','فرصة استثمارية','قصص نجاح','مسابقة ربيع','ترحيب بالعملاء','حملة التحويل','مبادرة المجتمع','خلف الكواليس','عرض خاص 20%','شكراً لكم','حملة Q2 2026','التحول الرقمي','منتجنا يتحدث','هدفنا أنتم'];
+
+function r(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function fn(n){return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':n}
+
+let DATA=NAMES.map((nm,i)=>{
+  const pl=PLATS[i%PLATS.length],st=STATS[r(0,STATS.length-1)],mg=MGRS[r(0,MGRS.length-1)];
+  const bud=r(800,60000),sp=st==='مكتمل'?bud:r(0,bud),pr=Math.round(sp/bud*100);
+  const dt=new Date(2026,r(2,11),r(1,28));
+  return{id:i+1,name:nm,platform:pl,type:TYPES[r(0,TYPES.length-1)],status:st,budget:bud,spend:sp,progress:pr,reach:r(5000,600000),eng:+(r(10,95)/10).toFixed(1),clicks:r(200,60000),date:dt,dateStr:`${dt.getDate()}/${dt.getMonth()+1}/${dt.getFullYear()}`,manager:mg,selected:false};
+});
+
+let FD=[...DATA];
+let sCol='',sDir='asc';
+let page=1,pp=10,view='t';
+
+// ══ RENDER ══
+function render(){
+  const s=(page-1)*pp,sl=FD.slice(s,s+pp);
+  if(!FD.length){
+    document.getElementById('es').classList.remove('hidden');
+    document.getElementById('tv').classList.add('hidden');
+    document.getElementById('gv').classList.add('hidden');
+    document.getElementById('pgb').innerHTML='';
+    document.getElementById('rcl').textContent='لا توجد نتائج';
+    return;
+  }
+  document.getElementById('es').classList.add('hidden');
+  document.getElementById('rcl').textContent=`عرض ${s+1}–${Math.min(s+pp,FD.length)} من ${FD.length}`;
+  if(view==='t'){
+    document.getElementById('tv').classList.remove('hidden');
+    document.getElementById('gv').classList.add('hidden');
+    const tb=document.getElementById('tb');
+    tb.innerHTML=sl.map(buildRow).join('');
+    setTimeout(()=>tb.querySelectorAll('tr').forEach((tr,i)=>{tr.style.animationDelay=(i*.04)+'s';tr.classList.add('row-anim');}),10);
+  } else {
+    document.getElementById('tv').classList.add('hidden');
+    document.getElementById('gv').classList.remove('hidden');
+    document.getElementById('gv').innerHTML=sl.map(buildCard).join('');
+  }
+  renderPg();updateMCb();
+}
+
+function buildRow(r){
+  const sc=SC[r.status],pi=PI[r.platform];
+  const pc=r.progress>=80?'#00d4aa':r.progress>=50?'#3b82f6':'#f97316';
+  const over=r.spend>r.budget*.9&&r.status!=='مكتمل';
+  const dl=Math.round((r.date-new Date())/86400000);
+  return`<tr class="${r.selected?'selected':''}" ondblclick="openMd(${r.id})">
+    <td style="padding-right:20px"><input type="checkbox" class="cb rc" data-id="${r.id}" onchange="toggleRow(${r.id},this)" ${r.selected?'checked':''}></td>
+    <td><div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-black text-white flex-shrink-0" style="background:linear-gradient(135deg,#1e2535,#161b26);border:1px solid var(--border)">${r.id}</div>
+      <div><div class="font-semibold text-white text-sm">${r.name}</div><div class="text-xs mt-0.5" style="color:var(--muted)">${r.type}</div></div>
+    </div></td>
+    <td><div class="flex items-center gap-2">
+      <div class="pi" style="background:${pi.bg}">${pi.e}</div>
+      <span class="text-sm" style="color:var(--text)">${r.platform}</span>
+    </div></td>
+    <td><span class="tag ${sc.c}"><span class="w-1.5 h-1.5 rounded-full inline-block" style="background:${sc.d}"></span>${r.status}</span></td>
+    <td><div class="font-bold text-white text-sm">${fn(r.budget)}$</div>
+      <div class="text-xs mt-0.5" style="color:${over?'#f87171':'var(--muted)'}">
+        ${over?'⚠ ':''}أُنفق: ${fn(r.spend)}$
+      </div></td>
+    <td class="font-bold text-white">${fn(r.reach)}</td>
+    <td><div class="flex items-center gap-1.5">
+      <span class="font-bold text-white">${r.eng}%</span>
+      <span class="text-xs ${r.eng>=7?'text-green-400':r.eng>=4?'text-yellow-400':'text-red-400'}">${r.eng>=7?'↑':r.eng>=4?'→':'↓'}</span>
+    </div></td>
+    <td><div style="display:flex;align-items:center;gap:8px">
+      <div class="pb"><div class="pf" style="width:${r.progress}%;background:${pc}"></div></div>
+      <span class="text-xs font-bold" style="color:${pc};min-width:30px">${r.progress}%</span>
+    </div></td>
+    <td><div class="text-sm" style="color:var(--text)">${r.dateStr}</div>
+      <div class="text-xs mt-0.5" style="color:${dl<0?'#f87171':dl<7?'#fb923c':'var(--muted)'}">
+        ${dl<0?'انتهت':dl<7?'⚠ '+dl+' أيام':dl+' يوم'}
+      </div></td>
+    <td><div class="flex items-center gap-2">
+      <div class="av" style="background:${r.manager.g}">${r.manager.i}</div>
+      <span class="text-xs" style="color:var(--muted)">${r.manager.n.split(' ')[0]}</span>
+    </div></td>
+    <td><div class="flex items-center gap-0.5">
+      <button class="ab" data-tip="عرض" onclick="openMd(${r.id})">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+      </button>
+      <button class="ab" data-tip="تعديل" onclick="showToast('✏️ تعديل: ${r.name}')">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+      </button>
+      <div class="dm">
+        <button class="ab" data-tip="المزيد" onclick="tDm(this)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01"/></svg>
+        </button>
+        <div class="dmenu" style="left:auto;right:0">
+          <div class="di" onclick="showToast('📋 نسخ');cDm()"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>نسخ</div>
+          <div class="di" onclick="showToast('⏸ إيقاف مؤقت');cDm()"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6"/></svg>إيقاف مؤقت</div>
+          <div class="di" onclick="showToast('📊 تقرير');cDm()"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>تقرير</div>
+          <div class="di danger" onclick="delRow(${r.id});cDm()"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>حذف</div>
+        </div>
+      </div>
+    </div></td>
+  </tr>`;
+}
+
+function buildCard(r){
+  const sc=SC[r.status],pi=PI[r.platform];
+  const pc=r.progress>=80?'#00d4aa':r.progress>=50?'#3b82f6':'#f97316';
+  return`<div class="p-4 rounded-2xl cursor-pointer transition hover:-translate-y-1" style="background:var(--card2);border:1px solid var(--border)" ondblclick="openMd(${r.id})" onmouseover="this.style.borderColor='rgba(0,212,170,.3)'" onmouseout="this.style.borderColor='var(--border)'">
+    <div class="flex items-start justify-between mb-3">
+      <div class="flex items-center gap-2"><div class="pi" style="background:${pi.bg}">${pi.e}</div><span class="text-xs" style="color:var(--muted)">${r.platform}</span></div>
+      <span class="tag ${sc.c}"><span class="w-1.5 h-1.5 rounded-full inline-block" style="background:${sc.d}"></span>${r.status}</span>
+    </div>
+    <h3 class="font-bold text-white text-sm mb-1">${r.name}</h3>
+    <p class="text-xs mb-3" style="color:var(--muted)">${r.type} • ${r.dateStr}</p>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <div class="pb"><div class="pf" style="width:${r.progress}%;background:${pc}"></div></div>
+      <span class="text-xs font-bold" style="color:${pc}">${r.progress}%</span>
+    </div>
+    <div class="flex items-center justify-between text-xs" style="color:var(--muted)">
+      <span>🎯 ${fn(r.reach)}</span><span>💰 ${fn(r.budget)}$</span>
+      <div class="av" style="background:${r.manager.g};width:26px;height:26px;font-size:.65rem">${r.manager.i}</div>
+    </div>
+  </div>`;
+}
+
+// ══ PAGINATION ══
+function renderPg(){
+  const total=Math.ceil(FD.length/pp);
+  let h=`<button class="pg" onclick="gP(${page-1})" ${page===1?'disabled':''}><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>`;
+  for(let p=1;p<=total;p++){
+    if(p===1||p===total||Math.abs(p-page)<=1) h+=`<button class="pg ${p===page?'on':''}" onclick="gP(${p})">${p}</button>`;
+    else if(Math.abs(p-page)===2) h+=`<span style="color:var(--muted);padding:0 4px;line-height:34px">…</span>`;
+  }
+  h+=`<button class="pg" onclick="gP(${page+1})" ${page===total?'disabled':''}><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5l-7 7 7 7"/></svg></button>`;
+  document.getElementById('pgb').innerHTML=h;
+  document.getElementById('pgi').textContent=`الصفحة ${page} من ${total||1}`;
+}
+function gP(p){const mx=Math.ceil(FD.length/pp);if(p<1||p>mx)return;page=p;render();}
+
+// ══ SORT ══
+function sortBy(col,th){
+  document.querySelectorAll('th').forEach(t=>t.classList.remove('sorted-asc','sorted-desc'));
+  if(sCol===col) sDir=sDir==='asc'?'desc':'asc'; else{sCol=col;sDir='asc';}
+  th.classList.add(sDir==='asc'?'sorted-asc':'sorted-desc');
+  FD.sort((a,b)=>{
+    let va=a[col],vb=b[col];
+    if(col==='date'){va=a.date.getTime();vb=b.date.getTime();}
+    if(col==='eng'){va=parseFloat(va);vb=parseFloat(vb);}
+    if(typeof va==='number') return sDir==='asc'?va-vb:vb-va;
+    return sDir==='asc'?String(va).localeCompare(String(vb),'ar'):String(vb).localeCompare(String(va),'ar');
+  });
+  page=1;render();
+}
+
+// ══ FILTER ══
+function doFilter(){
+  const q=document.getElementById('si').value.toLowerCase();
+  const st=document.getElementById('sf').value;
+  const pl=document.getElementById('pf').value;
+  FD=DATA.filter(r=>(!q||r.name.includes(q)||r.platform.includes(q)||r.manager.n.includes(q)||r.type.includes(q))&&(!st||r.status===st)&&(!pl||r.platform===pl));
+  page=1;render();
+}
+function clearF(){document.getElementById('si').value='';document.getElementById('sf').value='';document.getElementById('pf').value='';doFilter();}
+
+// ══ SELECTION ══
+function toggleRow(id,cb){
+  const f=x=>x.id===id;
+  DATA.find(f).selected=cb.checked;
+  FD.find(f)&&(FD.find(f).selected=cb.checked);
+  cb.closest('tr').classList.toggle('selected',cb.checked);
+  updBB();updateMCb();
+}
+function toggleAll(mc){
+  const sl=FD.slice((page-1)*pp,page*pp);
+  sl.forEach(r=>{r.selected=mc.checked;DATA.find(d=>d.id===r.id).selected=mc.checked;});
+  updBB();render();
+}
+function updateMCb(){
+  const sl=FD.slice((page-1)*pp,page*pp);
+  const cnt=sl.filter(r=>r.selected).length;
+  const mc=document.getElementById('mc');
+  mc.checked=cnt===sl.length&&sl.length>0;
+  mc.indeterminate=cnt>0&&cnt<sl.length;
+}
+function updBB(){
+  const cnt=DATA.filter(r=>r.selected).length;
+  document.getElementById('bc').textContent=cnt+' محدد';
+  const bb=document.getElementById('bb');
+  if(cnt>0) bb.classList.replace('hidden','flex'); else bb.classList.replace('flex','hidden');
+}
+function bulkDel(){const c=DATA.filter(r=>r.selected).length;DATA=DATA.filter(r=>!r.selected);FD=FD.filter(r=>!r.selected);showToast('🗑 حذف '+c+' حملات');updBB();render();}
+function bulkPause(){showToast('⏸ إيقاف '+DATA.filter(r=>r.selected).length+' حملات');}
+
+// ══ DELETE ══
+function delRow(id){DATA=DATA.filter(r=>r.id!==id);FD=FD.filter(r=>r.id!==id);showToast('🗑 تم الحذف');render();}
+
+// ══ MODAL ══
+function openMd(id){
+  const r=DATA.find(d=>d.id===id);if(!r)return;
+  const sc=SC[r.status],pi=PI[r.platform];
+  document.getElementById('mt').textContent=r.name;
+  document.getElementById('mb').innerHTML=`
+    <div class="space-y-4">
+      <div class="flex flex-wrap gap-2">
+        <span class="tag ${sc.c}"><span class="w-1.5 h-1.5 rounded-full" style="background:${sc.d}"></span>${r.status}</span>
+        <span class="tag tmuted">${r.type}</span>
+        <div class="flex items-center gap-1.5 text-xs" style="color:var(--muted)"><div class="pi" style="background:${pi.bg};width:22px;height:22px;font-size:.65rem">${pi.e}</div>${r.platform}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        ${mb('💰 الميزانية',fn(r.budget)+'$')}${mb('💸 المنفق',fn(r.spend)+'$')}
+        ${mb('👁 الوصول',fn(r.reach))}${mb('❤ التفاعل',r.eng+'%')}
+        ${mb('🖱 النقرات',fn(r.clicks))}${mb('📅 الانتهاء',r.dateStr)}
+      </div>
+      <div><div class="flex justify-between text-sm mb-2"><span style="color:var(--muted)">تقدم الميزانية</span><span class="font-bold" style="color:var(--brand)">${r.progress}%</span></div>
+      <div class="pb" style="height:8px"><div class="pf" style="width:${r.progress}%;background:linear-gradient(90deg,#00d4aa,#3b82f6);height:100%"></div></div></div>
+      <div class="flex items-center gap-3 p-3 rounded-xl" style="background:var(--card2)">
+        <div class="av" style="background:${r.manager.g}">${r.manager.i}</div>
+        <div><div class="text-sm font-semibold text-white">${r.manager.n}</div><div class="text-xs" style="color:var(--muted)">مدير الحملة</div></div>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="closeMd();showToast('✏️ فتح التعديل')" class="flex-1 py-2.5 rounded-xl text-sm font-bold text-black" style="background:var(--brand)">تعديل</button>
+        <button onclick="closeMd()" class="flex-1 py-2.5 rounded-xl text-sm font-semibold" style="background:var(--card2);border:1px solid var(--border);color:var(--text)">إغلاق</button>
+      </div>
+    </div>`;
+  document.getElementById('md').classList.remove('hidden');
+}
+function mb(l,v){return`<div class="p-3 rounded-xl" style="background:var(--card2)"><div class="text-xs mb-1" style="color:var(--muted)">${l}</div><div class="font-bold text-white">${v}</div></div>`;}
+function closeMd(){document.getElementById('md').classList.add('hidden');}
+
+// ══ HELPERS ══
+function cPP(v){pp=parseInt(v);page=1;render();}
+function setView(v){
+  view=v;
+  document.getElementById('vt').style.cssText=v==='t'?'background:var(--brand);color:#000':'background:transparent;color:var(--muted)';
+  document.getElementById('vg').style.cssText=v==='g'?'background:var(--brand);color:#000':'background:transparent;color:var(--muted)';
+  render();
+}
+function tDm(btn){cDm();btn.closest('.dm').classList.toggle('open');}
+function cDm(){document.querySelectorAll('.dm.open').forEach(d=>d.classList.remove('open'));}
+document.addEventListener('click',e=>{if(!e.target.closest('.dm'))cDm();});
+let tt;
+function showToast(msg){
+  const m=msg.replace(/^[^\s]+\s/,''),ic=msg.match(/^[^\s]+/)?.[0]||'✅';
+  document.getElementById('tm').textContent=m;document.getElementById('ti').textContent=ic;
+  const t=document.getElementById('toast');t.classList.add('show');
+  clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000);
+}
+function exportCSV(){
+  const h=['ID','الاسم','المنصة','الحالة','الميزانية','الوصول','التفاعل','الانتهاء','المسؤول'];
+  const rows=FD.map(r=>[r.id,r.name,r.platform,r.status,r.budget,r.reach,r.eng,r.dateStr,r.manager.n]);
+  const csv=[h,...rows].map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='campaigns.csv';a.click();
+  showToast('📁 تم التصدير');
+}
+
+render();
+</script>
+</body>
+</html>
